@@ -3,7 +3,7 @@ a resource repository for EPIC HUST final in 12.19
 
 ## 决赛备赛资料
 
-[决赛执行计划（四人分工与 Agent 指令）](FinalsResources/CompetitionPlan/README.md) · [Agent 通用指令](AGENTS.md)
+[决赛执行总纲（合并版，四人分工与 Agent 指令）](FinalsResources/CompetitionPlan/README.md) · [Agent 通用指令](AGENTS.md)
 
 [打开资源总览与下载说明](FinalsResources/README.md) · [素材来源及授权记录](FinalsResources/ResourceSources.md)
 

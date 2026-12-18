@@ -6,7 +6,7 @@
 
 ## 现场协作计划
 
-[竞赛流程计划与四人岗位](CompetitionPlan/README.md) · [Agent 通用指令](../AGENTS.md)。先核对赛题和工作范围，再按阶段节点、交接及验收要求执行。
+[决赛执行总纲（合并版）与四人岗位](CompetitionPlan/README.md) · [Agent 通用指令](../AGENTS.md)。先核对赛题和工作范围，再按阶段节点、交接及验收要求执行。
 
 ## 下载
 
