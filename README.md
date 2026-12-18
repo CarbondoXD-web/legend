@@ -8,6 +8,7 @@ a resource repository for EPIC HUST final in 12.19
 - [初赛资源和参考代码](FinalsResources/PreliminaryReference/) — 21 个 FBX、材质、音效、旧设备配置、交互脚本、算法、调度、测试和答辩材料。
 - [网络开源素材和控制器](FinalsResources/OnlineResources/) — 工人、人形骨骼动画、开源物理拾取和第一/第三人称移动参考。
 - [人物交互备赛指南和实测结果](FinalsResources/Preparation/) — Unity 6.6 预览、原版示例验收、独立参考脚本。
+- [新增工业建模与往届赛项方向资源](FinalsResources/IndustrialResources/README.md) — 431 个原始模型文件、31 个 Unity 原生 FBX 转换版、11 个 STEP CAD、工业材质和导入工具。
 - [初赛文件来源及 SHA-256](FinalsResources/PreliminarySources.csv) · [网络文件来源及 SHA-256](FinalsResources/OnlineSources.csv)
 
 在本仓库 Code → Download ZIP 可一次下载资源。现场工程由队员按照决赛题目自行导入、配置、搭建和调试。

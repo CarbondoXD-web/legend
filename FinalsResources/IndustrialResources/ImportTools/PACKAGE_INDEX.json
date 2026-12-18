@@ -1,0 +1,43 @@
+[
+  {
+    "Name": "com.unity.cloud.gltfast",
+    "Version": "6.22.0",
+    "File": "com.unity.cloud.gltfast-6.22.0.tgz",
+    "Download": "https://download.packages.unity.com/com.unity.cloud.gltfast/-/com.unity.cloud.gltfast-6.22.0.tgz",
+    "Bytes": 1911559,
+    "SHA256": "451cf3e9d133e597d462ca2ad75a17bc0e3d52ce19bc4f598e5f7218b68b0b6a",
+    "Dependencies": {
+      "com.unity.modules.jsonserialize": "1.0.0",
+      "com.unity.modules.unitywebrequest": "1.0.0",
+      "com.unity.mathematics": "1.3.3",
+      "com.unity.burst": "1.8.30",
+      "com.unity.collections": "2.6.8"
+    },
+    "Unity": "6000.0"
+  },
+  {
+    "Name": "com.unity.meshopt.decompress",
+    "Version": "0.3.0-exp.1",
+    "File": "com.unity.meshopt.decompress-0.3.0-exp.1.tgz",
+    "Download": "https://download.packages.unity.com/com.unity.meshopt.decompress/-/com.unity.meshopt.decompress-0.3.0-exp.1.tgz",
+    "Bytes": 29048,
+    "SHA256": "5d7a266a88ccbffc4643132fae06b190961707016b155fa9991fbc9902d8cbee",
+    "Dependencies": {
+      "com.unity.mathematics": "1.2.6",
+      "com.unity.burst": "1.8.24"
+    },
+    "Unity": "6000.0"
+  },
+  {
+    "Name": "com.unity.cloud.ktx",
+    "Version": "3.8.0",
+    "File": "com.unity.cloud.ktx-3.8.0.tgz",
+    "Download": "https://download.packages.unity.com/com.unity.cloud.ktx/-/com.unity.cloud.ktx-3.8.0.tgz",
+    "Bytes": 48296692,
+    "SHA256": "764ac70b62497c39530c702a45262258beb376081a8ed5e66ee3ec202f620e12",
+    "Dependencies": {
+      "com.unity.modules.unitywebrequest": "1.0.0"
+    },
+    "Unity": "6000.0"
+  }
+]

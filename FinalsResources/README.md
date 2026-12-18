@@ -11,6 +11,12 @@
 - 本仓库的模型、贴图、文档和视频存实际文件实体。独立原文件均小于 GitHub 普通文件大小上限，下载资源无需 Git LFS。
 - Unity 推荐使用初赛已验证的 **6000.6.0f1**。决赛新工程由团队根据现场任务自行创建。选择要用的 Assets 文件及同名 .meta，保持原目录结构及 GUID。
 
+## 往届赛项方向与新增工业资源
+
+[工业与通用工程素材扩展包](IndustrialResources/README.md) · [往届公开资料及方向对应表](IndustrialResources/PastContest.md) · [新增素材逐文件出处](IndustrialResources/AssetSources.csv)
+
+扩展包含工厂、工业建筑、机器、泵阀、能源、电网、施工、安全、通信及道路物流等共 431 个原始模型文件，另有 31 个已复核的原生 FBX 转换、11 个 STEP、工业贴图和 Unity 导入工具。
+
 ## 需要什么，去哪里找
 
 | 现场工作 | 资源位置 | 先看 |

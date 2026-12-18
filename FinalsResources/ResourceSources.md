@@ -50,3 +50,8 @@ OpenKCC 原 .gitattributes 以 .gitattributes.upstream 文件名保存，避免�
 ## 现场建议填写格式
 
 实际使用素材时，按赛方规定记下：资源文件、实际用途、作者/团队、原始 URL、许可、修改内容、队员本人完成的工作、AI 辅助范围。逐文件表可用于快速复制来源与链接。
+
+
+## 2026-12-18 工业素材扩展
+
+新增 Kenney 五套 CC0 模型、kernelCAD 31 个工业设备模型及部分 STEP、Tevy 29 个模型、Poly Haven 工业纹理和 HDRI，逐文件作者、许可、原链接、哈希见 [IndustrialResources/AssetSources.csv](IndustrialResources/AssetSources.csv)。Unity 格式转换记录、软件依赖许可及历届公开赛项出处分别见 [新增资源总览](IndustrialResources/README.md)、[往届资料](IndustrialResources/PastContest.md)。

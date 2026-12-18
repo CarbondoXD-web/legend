@@ -1,0 +1,1318 @@
+[
+  {
+    "Name": "Factory Control Room",
+    "Slug": "control-room",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/control-room",
+    "Download": "https://tevy.dev/models/control-room/v1/lod1.glb",
+    "File": "control-room-v1-lod1.glb",
+    "Bytes": 747884,
+    "SHA256": "be7b7a96d9fe27c62ffe9aabc17fa92389e581a14540974fa9ee374304d180be",
+    "Triangles": 10422,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 7.34,
+      "y": 6.108,
+      "z": 5.021
+    },
+    "Parts": [
+      "door",
+      "chair_1",
+      "chair_2",
+      "chair_3"
+    ],
+    "Animations": [],
+    "Description": "Raised factory control room, a 6 x 4 m glazed booth on a steel frame 2.45 m up, reached by a steel stair and landing. Light grey panels, a forward leaning window band and a console desk inside with glowing screens, control panels and office chairs, plus a wall display and cabinets.",
+    "GLBNodes": 12,
+    "Meshes": 7,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "door",
+      "chair_1",
+      "chair_2",
+      "chair_3"
+    ]
+  },
+  {
+    "Name": "Belt Conveyor Transfer",
+    "Slug": "conveyor-belt-transfer",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/conveyor-belt-transfer",
+    "Download": "https://tevy.dev/models/conveyor-belt-transfer/v1/lod1.glb",
+    "File": "conveyor-belt-transfer-v1-lod1.glb",
+    "Bytes": 766928,
+    "SHA256": "659b05a9c1ce294c26ac36e879733b5f6446da9ebd7d9307af2089abb6509ea2",
+    "Triangles": 2962,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.966,
+      "y": 0.995,
+      "z": 1.519
+    },
+    "Parts": [
+      "transfer_drum_head",
+      "transfer_drum_tail"
+    ],
+    "Animations": [],
+    "Description": "A 1.5 m powered belt conveyor section that carries parts between the roller sections of an assembly line. Light grey frame on adjustable legs with a blue gearmotor and a dark rubber belt, lightly scuffed from daily use.",
+    "GLBNodes": 6,
+    "Meshes": 3,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "transfer_drum_head",
+      "transfer_drum_tail"
+    ]
+  },
+  {
+    "Name": "Conveyor End Stop",
+    "Slug": "conveyor-end-stop",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/conveyor-end-stop",
+    "Download": "https://tevy.dev/models/conveyor-end-stop/v1/lod1.glb",
+    "File": "conveyor-end-stop-v1-lod1.glb",
+    "Bytes": 780296,
+    "SHA256": "5e4bef1a7c01fc82b980ed20e6b0a39960e0bef51b60829ffb996ec594f06b4b",
+    "Triangles": 2982,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.799,
+      "y": 1,
+      "z": 1.05
+    },
+    "Parts": [
+      "end_roller_01",
+      "end_roller_02",
+      "end_roller_03",
+      "end_roller_04",
+      "end_roller_05",
+      "end_roller_06"
+    ],
+    "Animations": [],
+    "Description": "A 1 m roller conveyor end piece with a sturdy end stop that halts parts at the end of an assembly line. Light grey frame on adjustable legs with galvanized rollers, lightly scuffed from daily use.",
+    "GLBNodes": 15,
+    "Meshes": 8,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "end_roller_01",
+      "end_roller_02",
+      "end_roller_03",
+      "end_roller_04",
+      "end_roller_05",
+      "end_roller_06"
+    ]
+  },
+  {
+    "Name": "Roller Conveyor Curve",
+    "Slug": "conveyor-roller-curve",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/conveyor-roller-curve",
+    "Download": "https://tevy.dev/models/conveyor-roller-curve/v1/lod1.glb",
+    "File": "conveyor-roller-curve-v1-lod1.glb",
+    "Bytes": 867868,
+    "SHA256": "7aa2376b641e21abe387888a037230b785ae70de872578e362157a6525af1e88",
+    "Triangles": 6900,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 1.475,
+      "y": 0.995,
+      "z": 1.475
+    },
+    "Parts": [
+      "curve_roller_01",
+      "curve_roller_02",
+      "curve_roller_03",
+      "curve_roller_04",
+      "curve_roller_05",
+      "curve_roller_06",
+      "curve_roller_07",
+      "curve_roller_08",
+      "curve_roller_09",
+      "curve_roller_10",
+      "curve_roller_11",
+      "curve_roller_12"
+    ],
+    "Animations": [],
+    "Description": "A 90 degree roller conveyor curve for a factory assembly line, with galvanized rollers between guide rails. Light grey frame on adjustable legs, lightly scuffed from daily use. It snaps to the matching straight, belt transfer and end stop.",
+    "GLBNodes": 26,
+    "Meshes": 13,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "curve_roller_01",
+      "curve_roller_02",
+      "curve_roller_03",
+      "curve_roller_04",
+      "curve_roller_05",
+      "curve_roller_06",
+      "curve_roller_07",
+      "curve_roller_08",
+      "curve_roller_09",
+      "curve_roller_10",
+      "curve_roller_11",
+      "curve_roller_12"
+    ]
+  },
+  {
+    "Name": "Roller Conveyor Straight",
+    "Slug": "conveyor-roller-straight",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/conveyor-roller-straight",
+    "Download": "https://tevy.dev/models/conveyor-roller-straight/v1/lod1.glb",
+    "File": "conveyor-roller-straight-v1-lod1.glb",
+    "Bytes": 899968,
+    "SHA256": "0c553b4e31e67626b19ed2eb1642e6ced39d19cae056a18e6d9ae74ac8850e06",
+    "Triangles": 8580,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.876,
+      "y": 0.995,
+      "z": 4
+    },
+    "Parts": [
+      "straight_roller_01",
+      "straight_roller_02",
+      "straight_roller_03",
+      "straight_roller_04",
+      "straight_roller_05",
+      "straight_roller_06",
+      "straight_roller_07",
+      "straight_roller_08",
+      "straight_roller_09",
+      "straight_roller_10",
+      "straight_roller_11",
+      "straight_roller_12",
+      "straight_roller_13",
+      "straight_roller_14",
+      "straight_roller_15",
+      "straight_roller_16",
+      "straight_roller_17",
+      "straight_roller_18",
+      "straight_roller_19",
+      "straight_roller_20",
+      "straight_roller_21",
+      "straight_roller_22",
+      "straight_roller_23",
+      "straight_roller_24",
+      "straight_roller_25"
+    ],
+    "Animations": [],
+    "Description": "A 4 m powered roller conveyor straight for a factory assembly line. Light grey frame on adjustable legs with a blue gearmotor, galvanized rollers and guide rails, lightly scuffed from daily use. It snaps to the matching curve, belt transfer and end stop.",
+    "GLBNodes": 53,
+    "Meshes": 27,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "straight_roller_01",
+      "straight_roller_02",
+      "straight_roller_03",
+      "straight_roller_04",
+      "straight_roller_05",
+      "straight_roller_06",
+      "straight_roller_07",
+      "straight_roller_08",
+      "straight_roller_09",
+      "straight_roller_10",
+      "straight_roller_11",
+      "straight_roller_12",
+      "straight_roller_13",
+      "straight_roller_14",
+      "straight_roller_15",
+      "straight_roller_16",
+      "straight_roller_17",
+      "straight_roller_18",
+      "straight_roller_19",
+      "straight_roller_20",
+      "straight_roller_21",
+      "straight_roller_22",
+      "straight_roller_23",
+      "straight_roller_24",
+      "straight_roller_25"
+    ]
+  },
+  {
+    "Name": "Cordless Drill",
+    "Slug": "cordless-drill",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/cordless-drill",
+    "Download": "https://tevy.dev/models/cordless-drill/v1/lod1.glb",
+    "File": "cordless-drill-v1-lod1.glb",
+    "Bytes": 282920,
+    "SHA256": "2c9c9ad3389e28867bb5e931bc1abe364a4fa6a5f5ccf3612669d8ebdf2d87d9",
+    "Triangles": 2026,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.298,
+      "y": 0.251,
+      "z": 0.08
+    },
+    "Parts": [
+      "chuck"
+    ],
+    "Animations": [],
+    "Description": "A cordless drill about 25 cm tall standing on its battery, with a twist bit in its keyless chuck. Orange and charcoal plastic, a black rubber grip and no markings; the chuck turns.",
+    "GLBNodes": 4,
+    "Meshes": 2,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "chuck"
+    ]
+  },
+  {
+    "Name": "Tracked Excavator",
+    "Slug": "excavator",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/excavator",
+    "Download": "https://tevy.dev/models/excavator/v1/lod1.glb",
+    "File": "excavator-v1-lod1.glb",
+    "Bytes": 1040444,
+    "SHA256": "16e3555fffab707ef04a25e3fc87f4d7d4010e7c3b725d6b6de66a404c08727b",
+    "Triangles": 11824,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 3.25,
+      "y": 5.041,
+      "z": 9.021
+    },
+    "Parts": [
+      "upper_body",
+      "boom",
+      "stick",
+      "bucket",
+      "door_cab",
+      "track_L",
+      "track_R",
+      "boom_ram_L_barrel",
+      "boom_ram_L_rod",
+      "boom_ram_R_barrel",
+      "boom_ram_R_rod",
+      "stick_ram_barrel",
+      "stick_ram_rod",
+      "bucket_ram_barrel",
+      "bucket_ram_rod"
+    ],
+    "Animations": [],
+    "Description": "Generic 20 tonne tracked excavator, about 9.5 m long with the arm out and 3 m tall to the cab roof. Amber yellow upper body on a dark crawler undercarriage, glazed cab with a full interior, toothed digging bucket and the dust and scuffs of daily site work.",
+    "GLBNodes": 39,
+    "Meshes": 23,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "upper_body",
+      "boom",
+      "stick",
+      "bucket",
+      "door_cab",
+      "track_L",
+      "track_R",
+      "boom_ram_L_barrel",
+      "boom_ram_L_rod",
+      "boom_ram_R_barrel",
+      "boom_ram_R_rod",
+      "stick_ram_barrel",
+      "stick_ram_rod",
+      "bucket_ram_barrel",
+      "bucket_ram_rod"
+    ]
+  },
+  {
+    "Name": "Factory Hall",
+    "Slug": "factory-hall",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/factory-hall",
+    "Download": "https://tevy.dev/models/factory-hall/v1/lod1.glb",
+    "File": "factory-hall-v1-lod1.glb",
+    "Bytes": 1224920,
+    "SHA256": "a4da54975366ccafa2b0100b0d6b4fdbf66ddc35e2a68ad7e258dbd475584b5a",
+    "Triangles": 30082,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 25.3,
+      "y": 12.4,
+      "z": 46.35
+    },
+    "Parts": [
+      "crane_bridge",
+      "crane_trolley",
+      "crane_rope",
+      "crane_hook"
+    ],
+    "Animations": [],
+    "Description": "Steel frame production hall, 24 x 40 m and 11 m to the eaves, open at one end, with a travelling double girder bridge crane. Grey cladding, rooflight strips, high bay lamps and a grey epoxy floor with green walkways and yellow and white markings, worn by daily use.",
+    "GLBNodes": 15,
+    "Meshes": 10,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "crane_bridge",
+      "crane_trolley",
+      "crane_rope",
+      "crane_hook"
+    ]
+  },
+  {
+    "Name": "Fire Engine",
+    "Slug": "fire-engine",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/fire-engine",
+    "Download": "https://tevy.dev/models/fire-engine/v1/lod1.glb",
+    "File": "fire-engine-v1-lod1.glb",
+    "Bytes": 1103976,
+    "SHA256": "41528a109e9fded2851a8e48cfa493e0c4e6bcc11dc3f45c1968b844919590e9",
+    "Triangles": 33684,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 3.21,
+      "y": 3.682,
+      "z": 10.525
+    },
+    "Parts": [
+      "door_FL",
+      "door_FR",
+      "door_RL",
+      "door_RR",
+      "wheel_FL",
+      "wheel_FR",
+      "wheel_ML",
+      "wheel_MR",
+      "wheel_RL",
+      "wheel_RR",
+      "ladder_turntable",
+      "ladder_base",
+      "ladder_fly_1",
+      "ladder_fly_2",
+      "ladder_fly_3",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod",
+      "shutter_L1",
+      "shutter_L2",
+      "shutter_L3",
+      "shutter_L4",
+      "shutter_L5",
+      "shutter_L6",
+      "shutter_R1",
+      "shutter_R2",
+      "shutter_R3",
+      "shutter_R4",
+      "shutter_R5",
+      "shutter_R6"
+    ],
+    "Animations": [],
+    "Description": "Generic three-axle fire engine with a turntable ladder, about 10.5 m long, 2.5 m wide and 3.6 m tall. Red crew cab and locker body with aluminium roller shutters, a four-section ladder stowed over the cab, hose reels at the rear and blue warning lights, with light road grime.",
+    "GLBNodes": 73,
+    "Meshes": 39,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "door_FL",
+      "door_FR",
+      "door_RL",
+      "door_RR",
+      "wheel_FL",
+      "wheel_FR",
+      "wheel_ML",
+      "wheel_MR",
+      "wheel_RL",
+      "wheel_RR",
+      "ladder_turntable",
+      "ladder_base",
+      "ladder_fly_1",
+      "ladder_fly_2",
+      "ladder_fly_3",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod",
+      "shutter_L1",
+      "shutter_L2",
+      "shutter_L3",
+      "shutter_L4",
+      "shutter_L5",
+      "shutter_L6",
+      "shutter_R1",
+      "shutter_R2",
+      "shutter_R3",
+      "shutter_R4",
+      "shutter_R5",
+      "shutter_R6"
+    ]
+  },
+  {
+    "Name": "Fire Extinguisher",
+    "Slug": "fire-extinguisher",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/fire-extinguisher",
+    "Download": "https://tevy.dev/models/fire-extinguisher/v1/lod2.glb",
+    "File": "fire-extinguisher-v1-lod2.glb",
+    "Bytes": 717032,
+    "SHA256": "79a81a0551326d190e473f46f46e3f102e82fa14650b597facabb61bf2ace886",
+    "Triangles": 1297,
+    "LOD": 2,
+    "Dimensions": {
+      "x": 0.256,
+      "y": 0.53,
+      "z": 0.166
+    },
+    "Parts": [
+      "lever",
+      "pin"
+    ],
+    "Animations": [],
+    "Description": "Red 6 kg dry powder fire extinguisher, 55 cm tall. A scuffed enamelled steel cylinder with a printed instruction label, a brass valve with a pressure gauge, a steel carry handle and squeeze lever, a safety pin with a pull ring, and a rubber hose clipped to the side.",
+    "GLBNodes": 6,
+    "Meshes": 3,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "lever",
+      "pin"
+    ]
+  },
+  {
+    "Name": "Fire Hydrant",
+    "Slug": "fire-hydrant",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/fire-hydrant",
+    "Download": "https://tevy.dev/models/fire-hydrant/v1/lod1.glb",
+    "File": "fire-hydrant-v1-lod1.glb",
+    "Bytes": 257660,
+    "SHA256": "be13058e8311a1ac8608a1431499209f26dfbe87512399806a907518d5fc8879",
+    "Triangles": 2833,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.388,
+      "y": 0.828,
+      "z": 0.363
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "Red cast-iron pillar fire hydrant, 0.82 m tall, on a bolted ground flange. Two side outlets with caps on short chains and a larger front outlet, under a domed bonnet with an operating nut. Paint chipped at the bonnet and caps, rust at the foot.",
+    "GLBNodes": 1,
+    "Meshes": 1,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": []
+  },
+  {
+    "Name": "First Aid Kit",
+    "Slug": "first-aid-kit",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/first-aid-kit",
+    "Download": "https://tevy.dev/models/first-aid-kit/v1/lod1.glb",
+    "File": "first-aid-kit-v1-lod1.glb",
+    "Bytes": 301588,
+    "SHA256": "ac0ace015521fad87bb3b9c5e5405c871a52d2cd89125afdb80695aa79daaf2e",
+    "Triangles": 3486,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.304,
+      "y": 0.27,
+      "z": 0.302
+    },
+    "Parts": [
+      "lid"
+    ],
+    "Animations": [],
+    "Description": "Hard-shell first aid case, 30 x 20 x 10 cm, in green moulded plastic with a white cross, clip latches and a fold-down carry handle. Scuffed and grimy from use; the lid opens on its rear hinge to a white tray with bandage rolls, dressing packets and scissors.",
+    "GLBNodes": 3,
+    "Meshes": 2,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "lid"
+    ]
+  },
+  {
+    "Name": "Forklift",
+    "Slug": "forklift",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/forklift",
+    "Download": "https://tevy.dev/models/forklift/v1/lod1.glb",
+    "File": "forklift-v1-lod1.glb",
+    "Bytes": 1079580,
+    "SHA256": "a6b052adcf5129b4a3216bc1e48f37a311b7929ce8c18d977de6123b0b0901d2",
+    "Triangles": 21348,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 1.41,
+      "y": 2.397,
+      "z": 4.12
+    },
+    "Parts": [
+      "wheel_FL",
+      "wheel_FR",
+      "wheel_RL",
+      "wheel_RR",
+      "mast",
+      "mast_inner",
+      "carriage",
+      "fork_L",
+      "fork_R",
+      "tilt_ram_L_barrel",
+      "tilt_ram_L_rod",
+      "tilt_ram_R_barrel",
+      "tilt_ram_R_rod",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod"
+    ],
+    "Animations": [],
+    "Description": "Counterbalance forklift for 2.5 t loads, about 3.7 m long with the forks, 1.2 m wide and 2.2 m tall. Yellow body with a dark counterweight, overhead guard, two stage mast and a gas bottle on the back, worn from daily warehouse work. Forks fit a standard pallet.",
+    "GLBNodes": 41,
+    "Meshes": 23,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "wheel_FL",
+      "wheel_FR",
+      "wheel_RL",
+      "wheel_RR",
+      "mast",
+      "mast_inner",
+      "carriage",
+      "fork_L",
+      "fork_R",
+      "tilt_ram_L_barrel",
+      "tilt_ram_L_rod",
+      "tilt_ram_R_barrel",
+      "tilt_ram_R_rod",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod"
+    ]
+  },
+  {
+    "Name": "Mobile Crane",
+    "Slug": "mobile-crane",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/mobile-crane",
+    "Download": "https://tevy.dev/models/mobile-crane/v1/lod1.glb",
+    "File": "mobile-crane-v1-lod1.glb",
+    "Bytes": 1012316,
+    "SHA256": "23c1f9b7c0599d5a7ca3a91ecd3bf48206c5e68d94b17181521ea337595d2028",
+    "Triangles": 37814,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 3.09,
+      "y": 3.86,
+      "z": 12.394
+    },
+    "Parts": [
+      "superstructure",
+      "boom_base",
+      "boom_2",
+      "boom_3",
+      "boom_4",
+      "luff_ram_barrel",
+      "luff_ram_rod",
+      "hoist_cable",
+      "hook_block",
+      "door_cab",
+      "door_operator",
+      "outrigger_FL",
+      "outrigger_FR",
+      "outrigger_RL",
+      "outrigger_RR",
+      "jack_FL",
+      "jack_FR",
+      "jack_RL",
+      "jack_RR",
+      "wheel_1L",
+      "wheel_1R",
+      "wheel_2L",
+      "wheel_2R",
+      "wheel_3L",
+      "wheel_3R",
+      "wheel_4L",
+      "wheel_4R"
+    ],
+    "Animations": [],
+    "Description": "Generic four-axle all-terrain mobile crane, about 12.4 m long, 2.7 m wide and 3.9 m tall in travel position. Yellow telescopic boom and slewing upper on a dark grey carrier, with outriggers, two cabs and a hook block, worn from road travel and site lifts.",
+    "GLBNodes": 65,
+    "Meshes": 29,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "superstructure",
+      "boom_base",
+      "boom_2",
+      "boom_3",
+      "boom_4",
+      "luff_ram_barrel",
+      "luff_ram_rod",
+      "hoist_cable",
+      "hook_block",
+      "door_cab",
+      "door_operator",
+      "outrigger_FL",
+      "outrigger_FR",
+      "outrigger_RL",
+      "outrigger_RR",
+      "jack_FL",
+      "jack_FR",
+      "jack_RL",
+      "jack_RR",
+      "wheel_1L",
+      "wheel_1R",
+      "wheel_2L",
+      "wheel_2R",
+      "wheel_3L",
+      "wheel_3R",
+      "wheel_4L",
+      "wheel_4R"
+    ]
+  },
+  {
+    "Name": "Overhead Power Line Span",
+    "Slug": "overhead-power-line-span",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/overhead-power-line-span",
+    "Download": "https://tevy.dev/models/overhead-power-line-span/v1/lod1.glb",
+    "File": "overhead-power-line-span-v1-lod1.glb",
+    "Bytes": 25392,
+    "SHA256": "37b64a512383127c9785386dcb2566922946bbd81fe850d058243358a3b89cc3",
+    "Triangles": 4488,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 2.168,
+      "y": 1.247,
+      "z": 40.093
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "Three bare aluminium conductors sagging 0.8 m over a 40 m span, with vibration dampers near both ends. It hangs from the wire points of the wooden transformer pole.",
+    "GLBNodes": 2,
+    "Meshes": 1,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization"
+    ],
+    "MovingNodesFound": []
+  },
+  {
+    "Name": "Industrial Robot Arm",
+    "Slug": "robot-arm",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/robot-arm",
+    "Download": "https://tevy.dev/models/robot-arm/v1/lod1.glb",
+    "File": "robot-arm-v1-lod1.glb",
+    "Bytes": 644524,
+    "SHA256": "6d02f418b0a02df5d8998f1d3c55d64e38423696690dce300ddfe92c481633da",
+    "Triangles": 14752,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 6.22,
+      "y": 2.51,
+      "z": 5.12
+    },
+    "Parts": [
+      "axis_1",
+      "axis_2",
+      "axis_3",
+      "axis_4",
+      "axis_5",
+      "axis_6",
+      "gripper_finger_L",
+      "gripper_finger_R",
+      "cell_gate"
+    ],
+    "Animations": [],
+    "Description": "Six axis industrial robot arm about 2.5 m tall on a steel pedestal, inside a 4.8 x 4.8 m mesh safety fence cell. Deep teal arm with dark servo housings, clamped cable dress and a parallel gripper over a fixture table, with a controller cabinet, teach pendant and operator station outside the gate.",
+    "GLBNodes": 22,
+    "Meshes": 12,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "axis_1",
+      "axis_2",
+      "axis_3",
+      "axis_4",
+      "axis_5",
+      "axis_6",
+      "gripper_finger_L",
+      "gripper_finger_R",
+      "cell_gate"
+    ]
+  },
+  {
+    "Name": "Tool Chest and Bench",
+    "Slug": "tool-chest-bench",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/tool-chest-bench",
+    "Download": "https://tevy.dev/models/tool-chest-bench/v1/lod1.glb",
+    "File": "tool-chest-bench-v1-lod1.glb",
+    "Bytes": 888704,
+    "SHA256": "bb8d85f436c9ee486106b8a1134ea6eacd08efdaa51a87968581ce2da1bb068f",
+    "Triangles": 7384,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 2.907,
+      "y": 1.98,
+      "z": 0.912
+    },
+    "Parts": [
+      "drawer_1",
+      "drawer_2",
+      "drawer_3",
+      "drawer_4",
+      "drawer_5",
+      "drawer_6"
+    ],
+    "Animations": [],
+    "Description": "Workshop tool station, 2.8 m wide: a red rolling tool chest with six drawers beside a 2 m steel workbench. The bench has a vice, a pegboard of spanners, screwdrivers, pliers and a hammer under a lit shelf, and parts and oil cans below, with light grime and worn paint.",
+    "GLBNodes": 15,
+    "Meshes": 8,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "drawer_1",
+      "drawer_2",
+      "drawer_3",
+      "drawer_4",
+      "drawer_5",
+      "drawer_6"
+    ]
+  },
+  {
+    "Name": "Tower Crane",
+    "Slug": "tower-crane",
+    "Version": 2,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/tower-crane",
+    "Download": "https://tevy.dev/models/tower-crane/v2/lod1.glb",
+    "File": "tower-crane-v2-lod1.glb",
+    "Bytes": 1088764,
+    "SHA256": "5cfc753424304a443cb0d9bd377081cf1f13854eb5bee6610fd9cc4578d9dfe9",
+    "Triangles": 17084,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 6.4,
+      "y": 50.2,
+      "z": 67.12
+    },
+    "Parts": [
+      "slewing",
+      "trolley",
+      "hoist_cable",
+      "hook_block",
+      "door_cab"
+    ],
+    "Animations": [],
+    "Description": "Generic hammerhead tower crane, about 50 m tall with a 50 m jib and a 15 m counter-jib. White lattice mast and jib on a concrete foundation, with concrete counterweights, a glazed operator cab, a trolley and a hook block, grimy from steady use on a building site.",
+    "GLBNodes": 14,
+    "Meshes": 8,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "slewing",
+      "trolley",
+      "hoist_cable",
+      "hook_block",
+      "door_cab"
+    ]
+  },
+  {
+    "Name": "Wind Turbine",
+    "Slug": "wind-turbine",
+    "Version": 2,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/wind-turbine",
+    "Download": "https://tevy.dev/models/wind-turbine/v2/lod1.glb",
+    "File": "wind-turbine-v2-lod1.glb",
+    "Bytes": 393924,
+    "SHA256": "bac7f55b630528e5b364d3fdfc0c663a1cd560068824316e8fc6709157bcc853",
+    "Triangles": 8714,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 80.055,
+      "y": 141.032,
+      "z": 19.5
+    },
+    "Parts": [
+      "nacelle",
+      "rotor",
+      "blade_1",
+      "blade_2",
+      "blade_3",
+      "door"
+    ],
+    "Animations": [],
+    "Description": "Three-blade wind turbine with a 90 m tapered steel tower and a rotor about 94 m across. Off-white paint with light grime near the ground, a rounded nacelle with a red aviation light, and a steel stair up to the tower door on a concrete footing.",
+    "GLBNodes": 24,
+    "Meshes": 17,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "nacelle",
+      "rotor",
+      "blade_1",
+      "blade_2",
+      "blade_3",
+      "door"
+    ]
+  },
+  {
+    "Name": "Harbour Container Crane",
+    "Slug": "harbour-crane",
+    "Version": 2,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/harbour-crane",
+    "Download": "https://tevy.dev/models/harbour-crane/v2/lod1.glb",
+    "File": "harbour-crane-v2-lod1.glb",
+    "Bytes": 1193356,
+    "SHA256": "2b70c1d4dfd0ef7a6109e021aed9f325ffeeac817606fcafbc7feec8972d31cf",
+    "Triangles": 32576,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 52,
+      "y": 52.845,
+      "z": 97.09
+    },
+    "Parts": [
+      "boom",
+      "forestay",
+      "trolley",
+      "hoist_ropes",
+      "spreader",
+      "door_cab",
+      "cable_reel"
+    ],
+    "Animations": [],
+    "Description": "Ship-to-shore container gantry crane, about 51 m tall on rails 30 m apart, with a 50 m boom reaching out over the water. Pale blue-grey box girders, an A-frame with stays, a trolley with a glazed cab and a yellow spreader, weathered by sea air and daily port work.",
+    "GLBNodes": 21,
+    "Meshes": 13,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "boom",
+      "forestay",
+      "trolley",
+      "hoist_ropes",
+      "spreader",
+      "door_cab",
+      "cable_reel"
+    ]
+  },
+  {
+    "Name": "Pump Water Filter",
+    "Slug": "pump-water-filter",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/pump-water-filter",
+    "Download": "https://tevy.dev/models/pump-water-filter/v1/lod1.glb",
+    "File": "pump-water-filter-v1-lod1.glb",
+    "Bytes": 26776,
+    "SHA256": "6dd223851f6f8dd08e26b626e615d5f6893083432ec2f811d472050c13121c87",
+    "Triangles": 1104,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.185,
+      "y": 0.223,
+      "z": 0.162
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "A hand pump water filter about 22 cm tall, a blue cartridge between grey end caps with a T handle. Its intake hose loops across the ground to a float.",
+    "GLBNodes": 1,
+    "Meshes": 1,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": []
+  },
+  {
+    "Name": "Quad-Rotor Recon Drone",
+    "Slug": "quad-rotor-recon-drone",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/quad-rotor-recon-drone",
+    "Download": "https://tevy.dev/models/quad-rotor-recon-drone/v1/lod1.glb",
+    "File": "quad-rotor-recon-drone-v1-lod1.glb",
+    "Bytes": 905912,
+    "SHA256": "97305c58cd36a15434428e56ce91be4b950d60d3164b54640308e2f2bd1e75d3",
+    "Triangles": 4840,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 1.041,
+      "y": 0.401,
+      "z": 0.865
+    },
+    "Parts": [
+      "quad_drone",
+      "rotor_FL",
+      "rotor_FR",
+      "rotor_RL",
+      "rotor_RR",
+      "gimbal",
+      "camera"
+    ],
+    "Animations": [],
+    "Description": "An original quad-rotor recon drone about 1 m across, with a gimbal camera under its body and landing skids. Olive-grey composite shell, dark carbon arms and navigation lights; the rotors and gimbal move.",
+    "GLBNodes": 16,
+    "Meshes": 9,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "quad_drone",
+      "rotor_FL",
+      "rotor_FR",
+      "rotor_RL",
+      "rotor_RR",
+      "gimbal",
+      "camera"
+    ]
+  },
+  {
+    "Name": "Radio Mast Camp",
+    "Slug": "radio-mast-camp",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/radio-mast-camp",
+    "Download": "https://tevy.dev/models/radio-mast-camp/v1/lod1.glb",
+    "File": "radio-mast-camp-v1-lod1.glb",
+    "Bytes": 1091180,
+    "SHA256": "59f7e872cb00eaeb04e1bc48fce7cc37debb852624ffda33f571be998242c7ea",
+    "Triangles": 7591,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 12.571,
+      "y": 16.712,
+      "z": 10.886
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "A survivor radio post: a 14 m welded lattice mast held by three sets of guy wires to buried tyre anchors, crowned with whips and a home made beam aerial. A canvas ridge tent shelters the radio table, with a petrol generator on a pallet and cables hung in loops from the mast.",
+    "GLBNodes": 3,
+    "Meshes": 2,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": []
+  },
+  {
+    "Name": "Rail Tank Wagon",
+    "Slug": "rail-tank-wagon",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/rail-tank-wagon",
+    "Download": "https://tevy.dev/models/rail-tank-wagon/v1/lod1.glb",
+    "File": "rail-tank-wagon-v1-lod1.glb",
+    "Bytes": 897148,
+    "SHA256": "e4e324aea69a205d90488132a36e81f5acdcf1b8f7ed7d99c62d089a0a243d8b",
+    "Triangles": 11464,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 3.07,
+      "y": 4.98,
+      "z": 12.7
+    },
+    "Parts": [
+      "bogie_3",
+      "bogie_4",
+      "wheelset_5",
+      "wheelset_6",
+      "wheelset_7",
+      "wheelset_8"
+    ],
+    "Animations": [],
+    "Description": "A 12.7 m grey rail tank wagon with a dome, walkway and ladders. It rides on two freight bogies and shows rust, grime and brake dust. Standard gauge; the wheels sit on the rail kit's rails.",
+    "GLBNodes": 14,
+    "Meshes": 7,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "bogie_3",
+      "bogie_4",
+      "wheelset_5",
+      "wheelset_6",
+      "wheelset_7",
+      "wheelset_8"
+    ]
+  },
+  {
+    "Name": "Reach Stacker",
+    "Slug": "reach-stacker",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/reach-stacker",
+    "Download": "https://tevy.dev/models/reach-stacker/v1/lod1.glb",
+    "File": "reach-stacker-v1-lod1.glb",
+    "Bytes": 872068,
+    "SHA256": "d0312eeca877f3aceb922a3ee1ced185e4c6c0347e5ce02d1a9754cb79d398a1",
+    "Triangles": 28048,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 6.4,
+      "y": 4.458,
+      "z": 12.33
+    },
+    "Parts": [
+      "wheel_FL1",
+      "wheel_FL2",
+      "wheel_FR1",
+      "wheel_FR2",
+      "steer_RL",
+      "steer_RR",
+      "wheel_RL",
+      "wheel_RR",
+      "boom",
+      "boom_ext",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod",
+      "spreader_link",
+      "spreader_rotator",
+      "spreader_arm_L",
+      "spreader_arm_R",
+      "door_cab"
+    ],
+    "Animations": [],
+    "Description": "Heavy container reach stacker about 12.3 m long and 4.5 m tall with a 6.4 m wide spreader, stacking full boxes five high. Signal red body and telescopic boom over a dark grey chassis, twin front tyres, a raised cab and a yellow rotating spreader, with salt grime, rust streaks and scuffed paint.",
+    "GLBNodes": 46,
+    "Meshes": 22,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "wheel_FL1",
+      "wheel_FL2",
+      "wheel_FR1",
+      "wheel_FR2",
+      "steer_RL",
+      "steer_RR",
+      "wheel_RL",
+      "wheel_RR",
+      "boom",
+      "boom_ext",
+      "lift_ram_L_barrel",
+      "lift_ram_L_rod",
+      "lift_ram_R_barrel",
+      "lift_ram_R_rod",
+      "spreader_link",
+      "spreader_rotator",
+      "spreader_arm_L",
+      "spreader_arm_R",
+      "door_cab"
+    ]
+  },
+  {
+    "Name": "Solar Farm Block",
+    "Slug": "solar-farm-block",
+    "Version": 2,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/solar-farm-block",
+    "Download": "https://tevy.dev/models/solar-farm-block/v2/lod1.glb",
+    "File": "solar-farm-block-v2-lod1.glb",
+    "Bytes": 309420,
+    "SHA256": "3dce23b95604ac4d766fee56326bada6ab1be056f1b943c4ce9fe9c963b4aa91",
+    "Triangles": 4346,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 30.525,
+      "y": 3.361,
+      "z": 8.516
+    },
+    "Parts": [
+      "panel_table"
+    ],
+    "Animations": [],
+    "Description": "Ground-mounted solar table of 40 dark mono-crystalline panels, 4 high and 10 wide (about 20 m), on a row of steel posts. The whole table tilts on its tube. Includes an inverter cabinet on a plinth, a cable tray and a chain-link fence section with barbed wire.",
+    "GLBNodes": 8,
+    "Meshes": 6,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "panel_table"
+    ]
+  },
+  {
+    "Name": "Street Recycling Bin",
+    "Slug": "street-recycling-bin",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/street-recycling-bin",
+    "Download": "https://tevy.dev/models/street-recycling-bin/v1/lod1.glb",
+    "File": "street-recycling-bin-v1-lod1.glb",
+    "Bytes": 46664,
+    "SHA256": "4337e4e3f845781f069c20864d02d95f0db967d5f8196e9d95b333cf7ae90f1c",
+    "Triangles": 72,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.53,
+      "y": 0.97,
+      "z": 0.45
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "Light blue bottle and can recycling bin about 1 m tall with two round openings, made to stand beside vending machines. Grimy and rusting at the foot.",
+    "GLBNodes": 1,
+    "Meshes": 1,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": []
+  },
+  {
+    "Name": "Electrical Substation",
+    "Slug": "substation",
+    "Version": 2,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/substation",
+    "Download": "https://tevy.dev/models/substation/v2/lod1.glb",
+    "File": "substation-v2-lod1.glb",
+    "Bytes": 828356,
+    "SHA256": "5aee780ce362a5528019599c81e5d1379621974247af29bfb331f89cd6be3916",
+    "Triangles": 19702,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 31,
+      "y": 14.53,
+      "z": 31.004
+    },
+    "Parts": [
+      "gate_L",
+      "gate_R"
+    ],
+    "Animations": [],
+    "Description": "Fenced 30 x 20 m high-voltage substation on a gravel pad. A lattice gantry takes the incoming line through disconnectors, breakers and porcelain insulators to two oil transformers with radiators and bushings, split by a fire wall. A control kiosk, floodlights and a double gate complete it.",
+    "GLBNodes": 18,
+    "Meshes": 15,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": [
+      "gate_L",
+      "gate_R"
+    ]
+  },
+  {
+    "Name": "Wi-Fi Router",
+    "Slug": "wifi-router",
+    "Version": 1,
+    "License": "CC0-1.0",
+    "Source": "https://tevy.dev/models/wifi-router",
+    "Download": "https://tevy.dev/models/wifi-router/v1/lod1.glb",
+    "File": "wifi-router-v1-lod1.glb",
+    "Bytes": 74132,
+    "SHA256": "5e8c47c2a37535b52704d3f95b8c438cf78bf6497b2632e3eb7970f7bb85bc4a",
+    "Triangles": 2688,
+    "LOD": 1,
+    "Dimensions": {
+      "x": 0.258,
+      "y": 0.18,
+      "z": 0.191
+    },
+    "Parts": [],
+    "Animations": [],
+    "Description": "A black wireless router, 23 by 15 cm, with four hinged antennas tilted back. It has a perforated top, a row of status lights at the front, and network ports and a power jack at the back.",
+    "GLBNodes": 3,
+    "Meshes": 2,
+    "ExtensionsRequired": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "MovingNodesFound": []
+  }
+]
