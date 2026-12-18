@@ -23,6 +23,10 @@
 
 七类工程场景分析卡、工程指标与模型公式、对照实验及答辩模板、10 项文献参考（7 份可离线原文）与 5 套公开数据。抽题后按对象和任务选择适用方法。
 
+## UI 美术与交互界面素材
+
+[A+C 原始 UI 资源和 Unity 导入指南](UITemplates/README.md) · [本机验证](UITemplates/Validation.md)。A 为完整 UI Toolkit 控件设计系统，C 为已配置 Sprite 导入的 Kenney Sci-Fi 视觉素材。
+
 ## 需要什么，去哪里找
 
 | 现场工作 | 资源位置 | 先看 |

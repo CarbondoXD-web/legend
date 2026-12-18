@@ -59,3 +59,7 @@ OpenKCC 原 .gitattributes 以 .gitattributes.upstream 文件名保存，避免�
 ## 2026-12-18 工程方法与知识储备
 
 新增工程分析资料由 AI 辅助整理，原论文 PDF、开放数据均保持原文件；逐文件来源、作者、DOI、许可与 SHA-256 见 [EngineeringMethods/SourceIndex.csv](EngineeringMethods/SourceIndex.csv)，详细引文和限制见 [论文索引](EngineeringMethods/Papers/README.md) 与 [数据说明](EngineeringMethods/Datasets/README.md)。初赛论文以 CC BY-NC-ND 4.0 原样用于竞赛学习，其他开放论文及数据按各自许可署名。
+
+## UI 模板与素材（2026-12-18）
+
+[UI 模板源文件及授权](UITemplates/README.md#来源版本与授权)。Sinan Ata UI Toolkit Design System v1.6.1（MIT），Noto 字体（SIL OFL 1.1），Codigrate 示例主题（MIT），Kenney UI Pack – Sci-Fi 2.0（CC0）。原始许可保留，新增的 Unity Sprite .meta 为本机导入配置。
