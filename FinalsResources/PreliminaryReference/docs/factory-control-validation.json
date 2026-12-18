@@ -1,0 +1,18 @@
+{
+    "passed": true,
+    "validatedUtc": "2026-12-09T07:23:15.7198869Z",
+    "error": "",
+    "checks": [
+        "Idle, duplicate, over-capacity and damaged-robot commands rejected",
+        "Reactivated spare assembly prevents production start without creating a part",
+        "Three alarm types: foreign/stale/invalid/wrong/correct responses and interlocks",
+        "Alarm card excludes camera gestures",
+        "Pause freezes carriage, gripper and both clocks across frames",
+        "Resume works; safety stop cannot resume or start",
+        "Original computer / machine terminal source attribution",
+        "Incomplete completion is rejected and safely stopped",
+        "Inventory / work-in-progress and snapshot configuration match real scene",
+        "JSONL sequence and snapshot match real scene"
+    ],
+    "events": 47
+}

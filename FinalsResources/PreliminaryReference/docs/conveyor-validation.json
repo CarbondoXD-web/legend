@@ -1,0 +1,39 @@
+{
+    "unityVersion": "6000.6.0f1",
+    "startedUtc": "2026-12-08T08:59:54.9199181Z",
+    "finishedUtc": "2026-12-08T09:02:31.5627181Z",
+    "editorStartupLog": "",
+    "passed": true,
+    "completedCycles": 4,
+    "pickupClearanceMetres": [
+        0.08073658496141434,
+        0.08076342195272446,
+        0.08078325539827347,
+        0.08079773932695389
+    ],
+    "completedCollisionChecks": 4,
+    "collisionSelfCheckPassed": true,
+    "checks": [
+        "Both solid guide rails exist once and preserve 300 mm pickup clearance.",
+        "Blank sits on the belt; the delivery route is level.",
+        "2.95 m central line follows machine frontage; bed, rails and legs clear machine and output table.",
+        "Both attachments match their original FBX transforms on the machine; supplemental rack is inactive.",
+        "All ten conveyor legs join the floor and five crossbeams; crossbeams meet the bed.",
+        "Top-hung door guide and clearance ramp are mounted on the cabinet; obsolete lower guide is inactive.",
+        "Chamber column, spindle, tool and fixture match original FBX positions; external factory layout is preserved.",
+        "201 door sweep samples clear casing, shelves and upper/lower guides.",
+        "Upper blank grasp retains at least 30 mm vertical jaw engagement.",
+        "Cycle 1 completed; duplicate start ignored.",
+        "Damage pauses delivery and belt; repair resumes.",
+        "Upper blank grasp retains at least 30 mm vertical jaw engagement.",
+        "Cycle 2 completed; duplicate start ignored.",
+        "Damage pauses settling; pickup remains blocked until repair.",
+        "Upper blank grasp retains at least 30 mm vertical jaw engagement.",
+        "Cycle 3 completed; duplicate start ignored.",
+        "Upper blank grasp retains at least 30 mm vertical jaw engagement.",
+        "Damage freezes door mid-opening; repair resumes along the same track before loading is enabled.",
+        "Cycle 4 completed; duplicate start ignored."
+    ],
+    "failures": [],
+    "contacts": []
+}

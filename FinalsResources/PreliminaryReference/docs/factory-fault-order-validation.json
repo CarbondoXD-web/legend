@@ -1,0 +1,23 @@
+{
+    "passed": true,
+    "finished": true,
+    "collisionSelfCheck": true,
+    "staticLayoutPassed": true,
+    "faultsEnabled": true,
+    "journalPassed": true,
+    "robotLayoutPassed": true,
+    "statisticsPassed": true,
+    "statisticsConserved": true,
+    "pendingOutputObserved": true,
+    "created": 12,
+    "delivered": 12,
+    "contacts": 0,
+    "resolvedAlarms": 2,
+    "wrongSelections": 2,
+    "activeRobots": 1,
+    "statisticsSamples": 4558699,
+    "finishedUtc": "2026-12-09T06:51:12.8472168Z",
+    "error": "",
+    "task": "订单完成：12 件阶梯轴已入库",
+    "contactDetails": []
+}
