@@ -55,3 +55,7 @@ OpenKCC 原 .gitattributes 以 .gitattributes.upstream 文件名保存，避免�
 ## 2026-12-18 工业素材扩展
 
 新增 Kenney 五套 CC0 模型、kernelCAD 31 个工业设备模型及部分 STEP、Tevy 29 个模型、Poly Haven 工业纹理和 HDRI，逐文件作者、许可、原链接、哈希见 [IndustrialResources/AssetSources.csv](IndustrialResources/AssetSources.csv)。Unity 格式转换记录、软件依赖许可及历届公开赛项出处分别见 [新增资源总览](IndustrialResources/README.md)、[往届资料](IndustrialResources/PastContest.md)。
+
+## 2026-12-18 工程方法与知识储备
+
+新增工程分析资料由 AI 辅助整理，原论文 PDF、开放数据均保持原文件；逐文件来源、作者、DOI、许可与 SHA-256 见 [EngineeringMethods/SourceIndex.csv](EngineeringMethods/SourceIndex.csv)，详细引文和限制见 [论文索引](EngineeringMethods/Papers/README.md) 与 [数据说明](EngineeringMethods/Datasets/README.md)。初赛论文以 CC BY-NC-ND 4.0 原样用于竞赛学习，其他开放论文及数据按各自许可署名。
