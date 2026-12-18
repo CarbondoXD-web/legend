@@ -1,0 +1,7 @@
+Tevy - Road Worker, v1 (2026-10-26)
+Source: https://tevy.dev/models/road-worker
+Pinned download: https://tevy.dev/models/road-worker/v1/lod0.glb
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Original GLB metadata: copyright "CC0 1.0, https://tevy.dev", generator "tevy.dev".
+File inspection: 55 skin joints (including forearm, wrist, and finger joints); four animations idle, look_around, walk, wave; one material.
+Unity use: GLB importer (glTFast) required. Unity Humanoid Avatar and retargeting still require manual setup.

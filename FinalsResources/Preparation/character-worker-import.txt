@@ -1,0 +1,5 @@
+character-worker
+Rig: Generic
+Bones (7): root, leg-left, leg-right, torso, arm-left, arm-right, head
+Avatar valid: True; humanoid: False
+Clips (32): attack-kick-left (0.53s), attack-kick-right (0.53s), attack-melee-left (0.42s), attack-melee-right (0.42s), crouch (0.17s), die (0.33s), drive (0.17s), emote-no (0.67s), emote-yes (0.67s), fall (0.33s), holding-both (0.17s), holding-both-shoot (0.20s), holding-left (0.17s), holding-left-shoot (0.20s), holding-right (0.17s), holding-right-shoot (0.20s), idle (1.33s), interact-left (0.67s), interact-right (0.67s), jump (0.50s), sprint (0.50s), wheelchair-look-left (0.33s), wheelchair-look-right (0.33s), wheelchair-move-back (0.50s), wheelchair-move-forward (0.50s), wheelchair-move-left (0.50s), wheelchair-move-right (0.50s), wheelchair-sit (0.17s), pick-up (0.33s), sit (0.17s), static (0.10s), walk (0.67s)

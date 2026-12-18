@@ -1,0 +1,22 @@
+{
+    "name": "nickmaltbie.OpenKCC.Editor",
+    "rootNamespace": "com.nickmaltbie.OpenKCC.Editor",
+    "references": [
+        "nickmaltbie.OpenKCC",
+        "nickmaltbie.OpenKCC.Debug",
+        "Unity.InputSystem",
+        "nickmaltbie.StateMachineUnity",
+        "Unity.EditorCoroutines.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

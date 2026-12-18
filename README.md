@@ -1,2 +1,13 @@
 # legend
 a resource repository for EPIC HUST final in 12.19
+
+## 决赛备赛资料
+
+[打开资源总览与下载说明](FinalsResources/README.md) · [素材来源及授权记录](FinalsResources/ResourceSources.md)
+
+- [初赛资源和参考代码](FinalsResources/PreliminaryReference/) — 21 个 FBX、材质、音效、旧设备配置、交互脚本、算法、调度、测试和答辩材料。
+- [网络开源素材和控制器](FinalsResources/OnlineResources/) — 工人、人形骨骼动画、开源物理拾取和第一/第三人称移动参考。
+- [人物交互备赛指南和实测结果](FinalsResources/Preparation/) — Unity 6.6 预览、原版示例验收、独立参考脚本。
+- [初赛文件来源及 SHA-256](FinalsResources/PreliminarySources.csv) · [网络文件来源及 SHA-256](FinalsResources/OnlineSources.csv)
+
+在本仓库 Code → Download ZIP 可一次下载资源。现场工程由队员按照决赛题目自行导入、配置、搭建和调试。

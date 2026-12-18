@@ -1,0 +1,2 @@
+# Keep the packaged resource bytes and store actual assets in Git.
+FinalsResources/** -filter -text

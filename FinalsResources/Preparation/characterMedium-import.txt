@@ -1,0 +1,8 @@
+characterMedium
+Rig: Human
+Bones (45): LeftFootCtrl, LeftHeelRoll, LeftToeRoll, LeftFootIK, LeftFootRollCtrl, LeftKneeCtrl, RightFootCtrl, RightHeelRoll, RightToeRoll, RightFootIK, RightFootRollCtrl, RightKneeCtrl, HipsCtrl, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandThumb1, LeftHandThumb2, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandThumb1, RightHandThumb2, LeftUpLeg, LeftLeg, LeftFoot, LeftToes, RightUpLeg, RightLeg, RightFoot, RightToes
+Avatar valid: True; humanoid: True
+Clips (0): 
+idle: Root|Idle (1.07s) HumanMotion=True, Root|0.Targeting Pose (0.03s) HumanMotion=True
+run: Root|Run (0.67s) HumanMotion=True, Root|0.Targeting Pose (0.04s) HumanMotion=True
+jump: Root|Jump (0.50s) HumanMotion=True, Root|0.Targeting Pose (0.04s) HumanMotion=True

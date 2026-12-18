@@ -1,0 +1,24 @@
+Kenney-MiniCharacters\Models\FBX format\character-worker.fbx
+FBX 7700
+Skeleton bones (7): root, leg-left, leg-right, torso, arm-left, arm-right, head
+Animation stacks (32): static, idle, walk, sprint, jump, fall, crouch, sit, drive, die, pick-up, emote-yes, emote-no, holding-right, holding-left, holding-both, holding-right-shoot, holding-left-shoot, holding-both-shoot, attack-melee-right, attack-melee-left, attack-kick-right, attack-kick-left, interact-right, interact-left, wheelchair-sit, wheelchair-look-left, wheelchair-look-right, wheelchair-move-forward, wheelchair-move-back, wheelchair-move-left, wheelchair-move-right
+
+Kenney-AnimatedSurvivors\Model\characterMedium.fbx
+FBX 7400
+Skeleton bones (58): LeftFootCtrl, LeftHeelRoll, LeftToeRoll, LeftFootIK, LeftFootRollCtrl, LeftKneeCtrl, RightFootCtrl, RightHeelRoll, RightToeRoll, RightFootIK, RightFootRollCtrl, RightKneeCtrl, HipsCtrl, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandThumb1, LeftHandThumb2, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandThumb1, RightHandThumb2, LeftUpLeg, LeftLeg, LeftFoot, LeftToes, RightUpLeg, RightLeg, RightFoot, RightToes, RightToes_end, LeftFootIK_end, RightFootRollCtrl_end, LeftToes_end, Head_end, LeftHandIndex3_end, RightHandIndex3_end, RightHandThumb2_end, LeftHandThumb2_end, LeftKneeCtrl_end, RightKneeCtrl_end, LeftFootRollCtrl_end, RightFootIK_end
+Animation stacks (0): 
+
+Kenney-AnimatedSurvivors\Animations\idle.fbx
+FBX 7400
+Skeleton bones (58): LeftFootCtrl, LeftHeelRoll, LeftToeRoll, LeftFootIK, LeftFootRollCtrl, LeftKneeCtrl, RightFootCtrl, RightHeelRoll, RightToeRoll, RightFootIK, RightFootRollCtrl, RightKneeCtrl, HipsCtrl, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandThumb1, LeftHandThumb2, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandThumb1, RightHandThumb2, LeftUpLeg, LeftLeg, LeftFoot, LeftToes, RightUpLeg, RightLeg, RightFoot, RightToes, RightHandIndex3_end, RightFootRollCtrl_end, RightKneeCtrl_end, LeftToes_end, LeftKneeCtrl_end, LeftFootIK_end, LeftFootRollCtrl_end, RightFootIK_end, LeftHandThumb2_end, Head_end, RightHandThumb2_end, RightToes_end, LeftHandIndex3_end
+Animation stacks (2): Root|0.Targeting Pose, Root|Idle
+
+Kenney-AnimatedSurvivors\Animations\jump.fbx
+FBX 7400
+Skeleton bones (58): LeftFootCtrl, LeftHeelRoll, LeftToeRoll, LeftFootIK, LeftFootRollCtrl, LeftKneeCtrl, RightFootCtrl, RightHeelRoll, RightToeRoll, RightFootIK, RightFootRollCtrl, RightKneeCtrl, HipsCtrl, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandThumb1, LeftHandThumb2, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandThumb1, RightHandThumb2, LeftUpLeg, LeftLeg, LeftFoot, LeftToes, RightUpLeg, RightLeg, RightFoot, RightToes, LeftFootIK_end, LeftFootRollCtrl_end, LeftKneeCtrl_end, RightFootIK_end, RightFootRollCtrl_end, RightKneeCtrl_end, Head_end, LeftHandIndex3_end, LeftHandThumb2_end, RightHandIndex3_end, RightHandThumb2_end, LeftToes_end, RightToes_end
+Animation stacks (2): Root|0.Targeting Pose, Root|Jump
+
+Kenney-AnimatedSurvivors\Animations\run.fbx
+FBX 7400
+Skeleton bones (58): LeftFootCtrl, LeftHeelRoll, LeftToeRoll, LeftFootIK, LeftFootRollCtrl, LeftKneeCtrl, RightFootCtrl, RightHeelRoll, RightToeRoll, RightFootIK, RightFootRollCtrl, RightKneeCtrl, HipsCtrl, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandThumb1, LeftHandThumb2, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandThumb1, RightHandThumb2, LeftUpLeg, LeftLeg, LeftFoot, LeftToes, RightUpLeg, RightLeg, RightFoot, RightToes, LeftFootIK_end, LeftFootRollCtrl_end, LeftKneeCtrl_end, RightFootIK_end, RightFootRollCtrl_end, RightKneeCtrl_end, Head_end, LeftHandIndex3_end, LeftHandThumb2_end, RightHandIndex3_end, RightHandThumb2_end, LeftToes_end, RightToes_end
+Animation stacks (2): Root|0.Targeting Pose, Root|Run

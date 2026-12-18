@@ -1,0 +1,3 @@
+Original SampleScene Play entered successfully. Interactables: 3
+Raycast selected object and public Interaction() picked it up: PASS
+Hold and release: PASS
