@@ -5,6 +5,8 @@ a resource repository for EPIC HUST final in 12.19
 
 [决赛执行总纲（合并版，四人分工与 Agent 指令）](FinalsResources/CompetitionPlan/README.md) · [Agent 通用指令](AGENTS.md)
 
+[现场开局与 Agent 交接](FinalsResources/CompetitionPlan/OnsiteLaunch.md) · [各阶段 AI 模型选择计划](FinalsResources/CompetitionPlan/ModelSelection.md) · [资源定位表](FinalsResources/CompetitionPlan/ResourceQuickFind.md) · [Unity 故障速查](FinalsResources/CompetitionPlan/UnityTroubleshooting.md)
+
 [打开资源总览与下载说明](FinalsResources/README.md) · [素材来源及授权记录](FinalsResources/ResourceSources.md)
 
 - [初赛资源和参考代码](FinalsResources/PreliminaryReference/) — 21 个 FBX、材质、音效、旧设备配置、交互脚本、算法、调度、测试和答辩材料。

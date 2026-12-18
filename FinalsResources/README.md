@@ -8,6 +8,8 @@
 
 [决赛执行总纲（合并版）与四人岗位](CompetitionPlan/README.md) · [Agent 通用指令](../AGENTS.md)。先核对赛题和工作范围，再按阶段节点、交接及验收要求执行。
 
+[开局与 Agent 交接](CompetitionPlan/OnsiteLaunch.md) · [模型选择计划](CompetitionPlan/ModelSelection.md) · [具体资源定位](CompetitionPlan/ResourceQuickFind.md) · [Unity 故障速查](CompetitionPlan/UnityTroubleshooting.md)。
+
 ## 下载
 
 - 图形界面：在 GitHub 仓库点 **Code → Download ZIP**，解压后直接浏览资源。首次下载前可检查磁盘空间。

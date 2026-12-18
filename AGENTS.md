@@ -1,6 +1,6 @@
 # EPIC 决赛协作指令（所有 Agent）
 
-本仓库为华中科技大学工程场景数字化赛项决赛（2026-12-19）的备赛资源库。与决赛相关的工作开始前，请先读取 [决赛执行总纲（合并版，统一执行基线）](FinalsResources/CompetitionPlan/README.md)，再按需读取 [资源总览](FinalsResources/README.md) 和 [来源许可](FinalsResources/ResourceSources.md)。现场正式赛题及工作人员要求优先于仓库计划。
+本仓库为华中科技大学工程场景数字化赛项决赛（2026-12-19）的备赛资源库。与决赛相关的工作开始前，请先读取 [决赛执行总纲（合并版，统一执行基线）](FinalsResources/CompetitionPlan/README.md)，再按需读取 [资源总览](FinalsResources/README.md) 和 [来源许可](FinalsResources/ResourceSources.md)。现场正式赛题及工作人员要求优先于仓库计划。现场启动和换会话时使用 [开局与交接速查](FinalsResources/CompetitionPlan/OnsiteLaunch.md)，模型与额度参照 [模型选择计划](FinalsResources/CompetitionPlan/ModelSelection.md)，按需读取 [资源定位表](FinalsResources/CompetitionPlan/ResourceQuickFind.md) 和 [Unity 故障速查](FinalsResources/CompetitionPlan/UnityTroubleshooting.md)。
 
 ## 现场 AI 使用范围
 
