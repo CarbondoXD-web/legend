@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public sealed class FarmCombine : MonoBehaviour
+public sealed partial class FarmCombine : MonoBehaviour
 {
     public const float Front=.685f,Rear=.48f;
     public const int PlantLayer=8;
@@ -36,6 +36,7 @@ public sealed class FarmCombine : MonoBehaviour
     }
     public void Park()
     {
+        Automatic=false;
         Speed=0;steering=0;
         foreach(var wheel in steer)wheel.localRotation=Quaternion.identity;
         Cutting=false;
@@ -52,23 +53,37 @@ public sealed class FarmCombine : MonoBehaviour
     static bool Hits(BoxCollider box,Vector3 pos,Quaternion rot,int mask)
         => Physics.CheckBox(pos+rot*box.center,box.size*.5f,rot,mask,QueryTriggerInteraction.Ignore);
 
-    public void ToggleHeader() => Cutting=!Cutting;
+    public void ToggleHeader()
+    {
+        if(Automatic)PilotNote="割台接管 · 已转手动";
+        Automatic=false;
+        Cutting=!Cutting;
+    }
     public void Drive(Keyboard kb)
     {
         if(kb.gKey.wasPressedThisFrame)ToggleHeader();
         int throttle=(kb.wKey.isPressed?1:0)-(kb.sKey.isPressed?1:0);
         int turn=(kb.dKey.isPressed?1:0)-(kb.aKey.isPressed?1:0);
+        if(Automatic && throttle==0 && turn==0 && !kb.spaceKey.isPressed)
+        {
+            RunAutomatic(Mathf.Min(Time.deltaTime,.08f));
+            return;
+        }
+        if(Automatic)PilotNote="已接管 · 手动驾驶";
+        Automatic=false;
         Advance(throttle,turn,kb.spaceKey.isPressed,Mathf.Min(Time.deltaTime,.08f));
     }
     public void Advance(int throttle,int turn,bool stop,float dt)
+        => Move(throttle*(throttle<0?2.1f:Cutting?2.45f:5.8f),turn*37,stop,dt);
+
+    void Move(float target,float degrees,bool stop,float dt)
     {
         float rise=Mathf.MoveTowards(header.localPosition.y,Cutting?0:.275f,dt*.62f);
         header.localPosition=Vector3.up*rise;
         if(Cutting)reel.Rotate(Vector3.right,dt*202,Space.Self);
-        bool brake=stop||throttle*Speed<0;
-        float target=brake?0:throttle*(throttle<0?2.1f:Cutting?2.45f:5.8f);
-        Speed=Mathf.MoveTowards(Speed,target,dt*(brake?7.4f:throttle==0?3.4f:2.55f));
-        steering=Mathf.MoveTowards(steering,turn*37,dt*91);
+        bool brake=stop||target*Speed<0;
+        Speed=Mathf.MoveTowards(Speed,brake?0:target,dt*(brake?7.4f:Mathf.Abs(target)<Mathf.Abs(Speed)?3.4f:2.55f));
+        steering=Mathf.MoveTowards(steering,degrees,dt*91);
         foreach(var wheel in steer)wheel.localRotation=Quaternion.Euler(0,-steering,0);
         float distance=Speed*dt;
         Blocked=false;NeedHeader=false;

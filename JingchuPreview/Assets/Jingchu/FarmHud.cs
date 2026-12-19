@@ -85,7 +85,7 @@ public sealed partial class FarmTour
         Card(new Rect(32,26,284,94));
         Icon(53,43,64,Symbol.Logo,white);
         Type(135,38,172,47,"水润荆楚",36,ink);
-        Type(136,81,166,30,"灌 溉 示 范 区",20,muted);
+        Type(136,81,166,30,"联 调 预 览",20,muted);
         float x=w/2-402;
         Card(new Rect(x,26,804,90));
         for(int i=0;i<3;i++)
@@ -101,15 +101,16 @@ public sealed partial class FarmTour
         bool inCab=view==1&&Driving;
         var action=new Rect(w-319,27,286,81);
         Card(action,true);
-        Keycap(action.x+37,70,inCab?"G":view==2?"R":"F");
+        Keycap(action.x+37,70,inCab?"G":view==2?(detail?"R":"Tab"):"F");
         Icon(action.x+92,53,34,inCab?Symbol.Wheel:view==2?Symbol.Reset:Symbol.Drone,Paint("583911"));
-        string title=inCab?(combine.Cutting?"收起割台":"放下割台"):view==2?"剖面复位":flying?"召回飞机":"派机巡田";
+        string title=inCab?(combine.Cutting?"收起割台":"放下割台"):view==2?(detail?"剖面复位":"切换田块"):FlightAction;
         Type(action.x+141,29,139,75,title,28,Paint("583911"));
         if(Tap(action))
         {
             if(inCab)combine.ToggleHeader();
+            else if(view==2&&!detail)Select((selected+1)%6);
             else if(view==2){sectionAngle=0;sectionHeight=12;sectionDistance=9;}
-            else flying=!flying;
+            else ToggleFlight();
         }
     }
     void Marker(Vector3 pos,int id,bool chosen)
@@ -123,6 +124,8 @@ public sealed partial class FarmTour
         Box(rect,paper,14);Box(In(rect,3),chosen||Hot(rect)?jade:outline,11);
         Center(rect,labels[id],28,white);
         Icon(x-12,y-18,24,Symbol.Pin,paper);
+        if(view==0 && NeedsSample(id))
+            Icon(x+32,y-78,32,Symbol.Alert,honey);
         if(Tap(rect))Select(id);
     }
     void Meter(float x,float y,float w,float fraction,Color c)
@@ -138,9 +141,9 @@ public sealed partial class FarmTour
         Type(87,y+4,85,101,labels[selected],35,ink);
         Box(new Rect(171,y+27,3,59),Paint("CFD8C3"));
         float reading=readings[selected];
-        bool alert=view==2?selected==2:reading<18;
+        bool alert=view==2?selected==blockedPlot:reading<18||NeedsSample(selected);
         Type(195,y+22,159,47,"模拟含水率",24,ink);
-        Type(350,y+16,76,53,reading+"%",35,ink,TextAnchor.MiddleRight);
+        Type(328,y+16,103,53,SoilPercent(reading),30,ink,TextAnchor.MiddleRight);
         Meter(195,y+76,231,reading/100,alert?orange:jade);
         Box(new Rect(447,y+29,153,56),alert?warning:Paint("D7F1D8"),15);
         Icon(460,y+42,29,alert?Symbol.Alert:Symbol.Check,alert?russet:pressed);
@@ -188,7 +191,7 @@ public sealed partial class FarmTour
         Type(99,y+9,172,46,"联合收割机",26,ink);
         Type(99,y+53,204,40,(combine.Speed*3.6f).ToString("0.0")+" km/h",25,muted);
         Box(new Rect(290,y+19,3,68),pale);
-        string mode=combine.Blocked?"行驶受阻":combine.Cutting?"收割模式":"转场模式";
+        string mode=combine.Automatic?combine.PilotNote:combine.Blocked?"行驶受阻":combine.Cutting?"收割模式":"转场模式";
         Type(318,y+11,302,43,mode,25,combine.Blocked?russet:pressed);
         Type(318,y+53,336,41,"模拟已收   "+(combine.CutCells*.375f).ToString("0.0")+" m²",22,ink);
         float x=w-837;
@@ -207,9 +210,8 @@ public sealed partial class FarmTour
     void WaterPlan(float x,float y)
     {
         Box(new Rect(x,y,392,391),sage,18);
-        Type(x+21,y+12,354,42,"配水试算  ·  预算 4.8 m³",24,ink);
-        string[] heads={"分区","固定顺序","缺水优先"};
-        for(int i=0;i<3;i++)Type(x+22+i*116,y+57,113,34,heads[i],20,muted);
+        Type(x+21,y+12,354,42,$"配水试算  ·  余量 {tank:0.00} m³",24,ink);
+        Type(x+22,y+57,85,34,"分区",20,muted);
         for(int i=0;i<6;i++)
         {
             if(i==selected)Box(new Rect(x+8,y+95+i*40,376,39),Paint("CFEBD7"),10);
@@ -217,16 +219,16 @@ public sealed partial class FarmTour
         }
         for(int mode=0;mode<2;mode++)
         {
-            int[] order={0,1,2,3,4,5};
-            if(mode==1)System.Array.Sort(order,(a,b)=>readings[a].CompareTo(readings[b]));
-            float left=4.8f;
-            foreach(int id in order)
+            int pick=mode==0?(strategy==0?1:0):strategy;
+            var plan=Plan(pick);
+            Type(x+138+mode*116,y+57,113,34,strategies[pick],20,mode==0?muted:pressed);
+            for(int id=0;id<6;id++)
             {
-                float water=Mathf.Min(left,Demand(id));left-=water;
-                Type(x+138+mode*116,y+94+40*id,114,40,water.ToString("0.0")+" m³",21,water>0?pressed:muted);
+                double water=plan[id];
+                Type(x+138+mode*116,y+94+40*id,114,40,water.ToString("0.00")+" m³",20,water>0?pressed:muted);
             }
         }
-        Type(x+22,y+342,356,37,"按管路畅通估算，试算不扣水",19,ochre);
+        Type(x+22,y+342,356,37,blockedPlot<0?"支管畅通 · 右列为所选方案":"理论需水 · A03 堵塞时停泵",19,ochre);
     }
     void StationUI(float w,float h)
     {
@@ -235,10 +237,11 @@ public sealed partial class FarmTour
         Card(new Rect(x,y,1060,552));
         Icon(x+29,y+17,56,Symbol.Logo,white);
         Type(x+101,y+14,263,61,"灌溉控制终端",32,ink);
-        Type(x+371,y+20,456,51,"水润荆楚  /  六区监测  /  模拟数据",21,muted);
+        Type(x+371,y+20,456,51,status,21,muted);
         if(ActionButton(new Rect(x+845,y+15,188,60),"E","退出终端",false)){Operating=false;SwitchView(1);}
         Box(new Rect(x+28,y+86,1004,2),pale);
-        Type(x+30,y+98,554,39,"田块分布    ·    北侧在上",22,muted);
+        Type(x+30,y+98,349,39,"田块分布    ·    北侧在上",22,muted);
+        if(ActionButton(new Rect(x+388,y+91,201,49),"F",returning?"返航中":flying?"召回":"巡田",false))ToggleFlight();
         for(int i=0;i<6;i++)
         {
             int id=screenPlots[i];
@@ -249,13 +252,14 @@ public sealed partial class FarmTour
             bool dry=readings[id]<18;
             Type(px+15,py+6,106,37,labels[id],23,chosen?white:ink);
             Icon(px+131,py+12,29,dry?Symbol.Alert:Symbol.Plant,chosen?paper:dry?ochre:jade);
-            Type(px+16,py+38,154,43,readings[id]+"%",31,chosen?white:ink);
+            Type(px+16,py+38,154,43,SoilPercent(readings[id]),31,chosen?white:ink);
             Meter(px+16,py+86,145,readings[id]/100,dry?orange:chosen?honey:jade);
             if(Tap(tile))Select(id);
         }
         Type(x+34,y+398,563,40,labels[selected]+"     目标 30%     估算需水 "+Demand(selected).ToString("0.0")+" m³",22,ink);
-        if(ActionButton(new Rect(x+31,y+452,250,68),"F",flying?"无人机返航":"派机巡田"))flying=!flying;
-        if(ActionButton(new Rect(x+296,y+452,294,68),"3","地下剖面",true,true))SwitchView(2);
+        if(ActionButton(new Rect(x+31,y+452,170,68),"3","地下"))SwitchView(2);
+        if(ActionButton(new Rect(x+211,y+452,199,68),"B",strategies[strategy],false))CyclePlan();
+        if(ActionButton(new Rect(x+420,y+452,170,68),"P",outlet>=0?"停泵":"配水"))ToggleWater(false);
         Box(new Rect(x+611,y+116,2,401),pale);
         WaterPlan(x+634,y+119);
     }
@@ -272,33 +276,34 @@ public sealed partial class FarmTour
         if(Operating)StationUI(w,h);
         else
         {
+            if(view!=2)Rain(w,h);
+            if(view==0)DroneMap(s);
             Header(w);
             if(view==0)
             {
                 for(int i=0;i<fields.Length;i++)
                 {
                     var p=fields[i].position+Vector3.up*.8f;
-                    if(compare && lens.WorldToScreenPoint(p).x/s<511)continue;
+                    float px=lens.WorldToScreenPoint(p).x/s;
+                    if(followDrone || px<510 || (compare || ShowFlightPanel) && px>w-510)continue;
                     Marker(p,i,i==selected);
                 }
-                Card(new Rect(32,148,284,77));
-                if(ActionButton(new Rect(40,155,268,59),"T",compare?"收起试算":"比较配水",compare))compare=!compare;
-                if(compare)
-                {
-                    Card(new Rect(32,249,416,420));
-                    WaterPlan(44,260);
-                }
+                AirControls(w);
+                DroneControls(w);
             }
             if(view==1&&!Driving)
             {
+                DroneGuide(w);
                 int nearest=NearestProbe();
                 int id=nearest>=0?nearest:selected;
                 var point=samples[id].position+Vector3.up*2.11f;
                 if((lens.transform.position-point).sqrMagnitude<625&&!Physics.Linecast(lens.transform.position,point,1))
                     Marker(point,id,true);
             }
+            if(view==2)SoilControls(w,h);
+            if(view==0 || view==1 && Driving)PilotControls(w,h);
             if(view==1 && Driving)Instruments(w,h-145);
-            else
+            else if(view!=2||detail)
             {
                 Reading(h-145);
                 if(view==1)GroundPrompt(w,h-145);

@@ -26,17 +26,18 @@ public sealed partial class FarmTour : MonoBehaviour
     public float yaw=-6, pitch=43, distance=78;
 
     readonly string[] labels = { "A01", "A02", "A03", "A04", "A05", "A06" };
-    readonly float[] readings = { 15, 23, 12, 28, 19, 31 };
-    readonly string[] modes = { "空中巡田", "地面作业", "地下剖面" };
+    static readonly float[] initial = { 15, 23, 12, 28, 19, 31 };
+    readonly float[] readings = (float[])initial.Clone();
+    readonly string[] modes = { "空中巡田", "地面作业", "地下总览" };
     float walkAngle=-1, elevation=9, sectionAngle, sectionHeight=12, sectionDistance=9;
     bool flying;
-    float flightTime;
     float readoutUntil;
     bool firstPerson;
     bool compare;
     PlayableGraph graph;
     AnimationMixerPlayable mixer;
     Transform sectionPlant;
+    Renderer sectionBed;
     Font font;
     GUIStyle normal;
     void Start()
@@ -57,6 +58,8 @@ public sealed partial class FarmTour : MonoBehaviour
             mixer.SetInputWeight(0,1);
             graph.Play();
         }
+        parkedRotation = drone.rotation;
+        InitPreview();
         SwitchView(0);
     }
     void OnDestroy()
@@ -67,11 +70,11 @@ public sealed partial class FarmTour : MonoBehaviour
     public void Select(int index)
     {
         selected=index;
-        if(view==2) UpdateProfile();
+        if(view==2 && detail) UpdateProfile();
     }
     void UpdateProfile()
     {
-        obstruction.SetActive(selected==2);
+        obstruction.SetActive(selected==blockedPlot);
         if(sectionPlant) Destroy(sectionPlant.gameObject);
         sectionPlant=Instantiate(crops[selected],sectionCrop,false);
         sectionPlant.localPosition=Vector3.zero;
@@ -81,8 +84,10 @@ public sealed partial class FarmTour : MonoBehaviour
         Vector3 size=baseSlab.bounds.size;
         sectionPlant.localScale=new Vector3(5.98f/size.x,.88f,2.77f/size.z);
         var bed=baseSlab.bounds;
+        sectionBed=baseSlab;
         var soilTop=sectionCrop.position+Vector3.back*.065f;
         sectionPlant.position+=soilTop-new Vector3(bed.center.x,bed.min.y,bed.center.z);
+        UpdateSoil();
     }
     public void ToggleSkin()
     {
@@ -132,7 +137,12 @@ public sealed partial class FarmTour : MonoBehaviour
         else
         {
             int near=NearestProbe();
-            if(near>=0){Select(near);readoutUntil=Time.time+4;}
+            if(near>=0)
+            {
+                Select(near);
+                ReviewPlot(near);
+                readoutUntil=Time.time+4;
+            }
             return;
         }
         SwitchView(1);
@@ -151,6 +161,7 @@ public sealed partial class FarmTour : MonoBehaviour
     }
     void ResetAir()
     {
+        followDrone=false;
         yaw=-6;pitch=43;distance=78;focus=new Vector3(0,1,2);
     }
     void DriveCamera()
@@ -175,14 +186,14 @@ public sealed partial class FarmTour : MonoBehaviour
     }
     public void SwitchView(int index)
     {
-        if(index!=1 && Driving)combine.Park();
-        if(index!=1)Operating=false;
+        if((index!=1 && Driving)||(index!=view && combine.Automatic))combine.Park();
+        if(index!=1||Driving)Operating=false;
         view=index;
         surface.SetActive(index!=2);
-        profile.SetActive(index==2);
+        detail=false;
+        profile.SetActive(false);
         ShowWorker();
         if(combine)combine.ShowBay(Driving && view==1 && !cabFirst);
-        if(index==2) UpdateProfile();
         if(graph.IsValid())
         {
             mixer.SetInputWeight(0,Driving?0:1);
@@ -201,9 +212,9 @@ public sealed partial class FarmTour : MonoBehaviour
         float radius;
         if(view==0)
         {
-            center=focus;
+            center=followDrone ? drone.position-Vector3.up*Mathf.Min(drone.position.y*.5f,2.5f) : focus;
             look=Quaternion.Euler(pitch,yaw,0);
-            radius=distance;
+            radius=followDrone ? chaseRange : distance;
         }
         else if(view==1)
         {
@@ -231,6 +242,15 @@ public sealed partial class FarmTour : MonoBehaviour
     void Update()
     {
         var kb=Keyboard.current;
+        TickPreview();
+        if(kb!=null && (view==0||view==1&&Driving) && kb.jKey.wasPressedThisFrame)
+            combine.TogglePilot(selected,fields[selected].position);
+        if(view==0&&combine.Automatic)
+        {
+            if(kb!=null&&kb.spaceKey.isPressed)combine.TogglePilot(selected,fields[selected].position);
+            else combine.RunAutomatic(Mathf.Min(Time.deltaTime,.08f));
+        }
+        if(kb!=null) PreviewKeys(kb);
         if(Operating)
         {
             if(kb!=null)
@@ -238,7 +258,7 @@ public sealed partial class FarmTour : MonoBehaviour
                 if(kb.eKey.wasPressedThisFrame||kb.escapeKey.wasPressedThisFrame){Operating=false;SwitchView(1);}
                 if(kb.digit3Key.wasPressedThisFrame){SwitchView(2);return;}
                 if(kb.tabKey.wasPressedThisFrame)Select((selected+1)%6);
-                if(kb.fKey.wasPressedThisFrame)flying=!flying;
+                if(kb.fKey.wasPressedThisFrame)ToggleFlight();
             }
             Fly();Pose();return;
         }
@@ -256,7 +276,7 @@ public sealed partial class FarmTour : MonoBehaviour
             }
             if(kb.cKey.wasPressedThisFrame && view==1&&!Driving) ToggleSkin();
             if(kb.tKey.wasPressedThisFrame && view==0) compare=!compare;
-            if(kb.fKey.wasPressedThisFrame && view!=2) flying=!flying;
+            if(kb.fKey.wasPressedThisFrame && view!=2 && !Driving) ToggleFlight();
             if(kb.rKey.wasPressedThisFrame)
             {
                 ResetAir();
@@ -273,13 +293,14 @@ public sealed partial class FarmTour : MonoBehaviour
             if(view==0)
             {
                 if(drag){yaw+=d.x*.21f;pitch=Mathf.Clamp(pitch-d.y*.21f,17,86);}
-                if(m.middleButton.isPressed)
+                if(!followDrone && m.middleButton.isPressed)
                 {
                     focus+=Quaternion.Euler(0,yaw,0)*new Vector3(-d.x,0,-d.y)*distance*.00125f;
                     focus.x=Mathf.Clamp(focus.x,-35,35);
                     focus.z=Mathf.Clamp(focus.z,-25,37);
                 }
-                if(wheel!=0) distance=Mathf.Clamp(distance*Mathf.Pow(.9f,Mathf.Sign(wheel)),9,121);
+                if(followDrone && wheel!=0) chaseRange=Mathf.Clamp(chaseRange-Mathf.Sign(wheel),7,25);
+                else if(wheel!=0) distance=Mathf.Clamp(distance*Mathf.Pow(.9f,Mathf.Sign(wheel)),9,121);
             }
             else if(view==1 && Driving && drag)
             {
@@ -291,7 +312,7 @@ public sealed partial class FarmTour : MonoBehaviour
                 walkAngle+=d.x*.20f;
                 elevation=Mathf.Clamp(elevation-d.y*.18f,-9,58);
             }
-            else if(view==2)
+            else if(view==2 && detail)
             {
                 if(drag){sectionAngle=Mathf.Clamp(sectionAngle+d.x*.16f,-44,44);sectionHeight=Mathf.Clamp(sectionHeight-d.y*.12f,-5,35);}
                 if(wheel!=0)sectionDistance=Mathf.Clamp(sectionDistance-.55f*Mathf.Sign(wheel),4.6f,14);
@@ -325,24 +346,12 @@ public sealed partial class FarmTour : MonoBehaviour
                 mixer.SetInputWeight(2,speed);
             }
         }
-        if(view!=2) Fly();
-        else
+        Fly();
+        if(view==2 && detail)
         {
-            float end=selected==2?-.37f:2.51f;
-            flowIndicator.localPosition=new Vector3(Mathf.Lerp(-2.5f,end,Mathf.Repeat(Time.time*.55f,1)),-.52f,-.55f);
+            flowIndicator.localPosition=new Vector3(Mathf.Lerp(-2.5f,2.51f,Mathf.Repeat(Time.time*.55f,1)),-.52f,-.55f);
         }
         Pose();
-    }
-    void Fly()
-    {
-        var pos=drone.position;
-        if(!flying && (pos-home).sqrMagnitude<.0001f) return;
-        flightTime+=Time.deltaTime;
-        Vector3 target=flying?fields[selected].position+Vector3.up*(6.3f+.08f*Mathf.Sin(flightTime*2)):home;
-        if(!flying && Vector2.Distance(new Vector2(pos.x,pos.z),new Vector2(home.x,home.z))>.05f) target.y=6.3f;
-        if(flying && pos.y<6.12f) target=new Vector3(pos.x,6.3f,pos.z);
-        drone.position=Vector3.MoveTowards(pos,target,Time.deltaTime*(pos.y<6.11f?3.2f:7.5f));
-        for(int i=0;i<rotors.Length;i++)rotors[i].Rotate(0,(i%2==0?1:-1)*Time.deltaTime*1260,0);
     }
     int NearestProbe()
     {
@@ -355,7 +364,7 @@ public sealed partial class FarmTour : MonoBehaviour
         return -1;
     }
     // 15 × 13.5 m 的田块、0.2 m 根区，每提高一个百分点需要 0.405 m³。
-    float Demand(int i) => Mathf.Max(0,30-readings[i])*.405f;
+    float Demand(int i) => (float)zone.RemainingM3(readings[i]);
 
     void LateUpdate()
     {
