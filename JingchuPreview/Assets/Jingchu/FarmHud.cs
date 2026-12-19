@@ -265,11 +265,12 @@ public sealed partial class FarmTour
         if(normal==null)normal=new GUIStyle(GUI.skin.label){font=font,padding=new RectOffset(),wordWrap=false,clipping=TextClipping.Clip};
         float s=Mathf.Min(Screen.width/1920f,Screen.height/1080f);
         // 终端与场景中的显示器对齐。常驻控件缩小，小屏保留文字可读性。
-        s*=Operating?1.414f:Mathf.Lerp(.94f,.85f,Mathf.InverseLerp(.67f,1f,s));
+        if(!opening)s*=Operating?1.414f:Mathf.Lerp(.94f,.85f,Mathf.InverseLerp(.67f,1f,s));
         if(s<=0)return;
         float w=Screen.width/s,h=Screen.height/s;
         GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));
-        if(Operating)StationUI(w,h);
+        if(opening)OpeningMenu(w,h);
+        else if(Operating)StationUI(w,h);
         else
         {
             Header(w);

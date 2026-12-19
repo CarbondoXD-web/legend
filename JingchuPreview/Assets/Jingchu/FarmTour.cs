@@ -63,6 +63,8 @@ public sealed partial class FarmTour : MonoBehaviour
         }
         CreateHands();
         SwitchView(0);
+        opening=true;
+        FrameOpening();
     }
     void OnDestroy()
     {
@@ -192,6 +194,7 @@ public sealed partial class FarmTour : MonoBehaviour
     }
     public void SwitchView(int index)
     {
+        opening=false;
         if(index!=1 && Driving)combine.Park();
         if(index!=1)Operating=false;
         view=index;
@@ -250,6 +253,19 @@ public sealed partial class FarmTour : MonoBehaviour
     void Update()
     {
         var kb=Keyboard.current;
+        if(opening)
+        {
+            if(kb!=null && kb.digit1Key.wasPressedThisFrame)SwitchView(0);
+            else if(kb!=null && kb.digit3Key.wasPressedThisFrame)SwitchView(2);
+            else if(kb!=null && (kb.digit2Key.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame ||
+                kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))SwitchView(1);
+            else
+            {
+                openingTime+=Mathf.Min(Time.deltaTime,.1f);
+                FrameOpening();
+            }
+            return;
+        }
         if(Operating)
         {
             if(kb!=null)
