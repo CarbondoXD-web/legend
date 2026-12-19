@@ -58,6 +58,7 @@ public sealed partial class FarmTour
             jet.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
             jet.enabled=false;jets[i]=jet;
         }
+        BuildUnderground();
         ResetWater();
     }
     void ResetWater()
@@ -77,6 +78,7 @@ public sealed partial class FarmTour
     void TintField(int id)
     {
         foreach(var bed in beds[id])SoilTint.Apply(bed,readings[id],tint);
+        PaintSoil(soilFaces[id],SoilTint.At(readings[id]));
         if(detail&&selected==id)UpdateSoil();
     }
     void UpdateSoil()
@@ -87,6 +89,7 @@ public sealed partial class FarmTour
     void ShowDetail(bool show)
     {
         detail=show;profile.SetActive(show);
+        underground.SetActive(!show);
         if(show)UpdateProfile();
     }
     void Repair()
@@ -189,7 +192,8 @@ public sealed partial class FarmTour
         if(kb.backspaceKey.wasPressedThisFrame)ResetWater();
         if(view==2)
         {
-            if(kb.escapeKey.wasPressedThisFrame&&detail)ShowDetail(false);
+            if(kb.escapeKey.wasPressedThisFrame){if(detail)ShowDetail(false);else showSalts=false;}
+            if(!detail && kb.mKey.wasPressedThisFrame)showSalts=!showSalts;
             if(kb.enterKey.wasPressedThisFrame)ShowDetail(!detail);
         }
     }

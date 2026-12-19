@@ -70,6 +70,8 @@ public sealed partial class FarmTour : MonoBehaviour
     void OnDestroy()
     {
         if(hands)Destroy(hands.gameObject);
+        if(underground)Destroy(underground);
+        foreach(var mesh in cutMeshes)Destroy(mesh);
         if(graph.IsValid()) graph.Destroy();
         if(font) Destroy(font);
     }
@@ -209,6 +211,8 @@ public sealed partial class FarmTour : MonoBehaviour
         surface.SetActive(index!=2);
         detail=false;
         profile.SetActive(false);
+        underground.SetActive(index==2);
+        if(index==2){showSalts=false;ResetUnderground();}
         velocity=Vector3.zero;
         gait=running=0;
         ShowWorker();
@@ -250,6 +254,8 @@ public sealed partial class FarmTour : MonoBehaviour
             if(!firstPerson && Physics.SphereCast(center,.18f,look*Vector3.back,out RaycastHit hit,radius,1|(1<<FarmCombine.PlantLayer),QueryTriggerInteraction.Ignore))
                 radius=Mathf.Clamp(hit.distance-.08f,.22f,radius);
         }
+        else if(!detail)
+            UndergroundPose(out center,out look,out radius);
         else
         {
             center=profile.transform.position+Vector3.up*.15f;
@@ -297,7 +303,8 @@ public sealed partial class FarmTour : MonoBehaviour
             if(kb.fKey.wasPressedThisFrame && view!=2 && !Driving) ToggleFlight();
             if(kb.rKey.wasPressedThisFrame)
             {
-                ResetAir();
+                if(view==2&&!detail)ResetUnderground();
+                if(view==0)ResetAir();
                 sectionAngle=0;sectionHeight=12;sectionDistance=9;
                 walkAngle=0;elevation=14;cabAngle=cabFirst?0:30;cabPitch=cabFirst?31:38;
             }
@@ -313,7 +320,7 @@ public sealed partial class FarmTour : MonoBehaviour
             }
             Vector2 d=Time.frameCount<=lockFrame+1?Vector2.zero:m.delta.ReadValue();
             float wheel=m.scroll.ReadValue().y;
-            bool drag=m.rightButton.isPressed || (view==0 && m.leftButton.isPressed && GUIUtility.hotControl==0);
+            bool drag=m.rightButton.isPressed || ((view==0||view==2&&!detail) && m.leftButton.isPressed && GUIUtility.hotControl==0);
             if(view==0)
             {
                 if(drag){yaw+=d.x*.21f;pitch=Mathf.Clamp(pitch-d.y*.21f,17,86);}
@@ -336,6 +343,17 @@ public sealed partial class FarmTour : MonoBehaviour
             {
                 walkAngle+=d.x*(firstPerson?.135f:.2f);
                 elevation=Mathf.Clamp(elevation-d.y*(firstPerson?.12f:.18f),firstPerson?-72:-9,firstPerson?75:58);
+            }
+            else if(view==2 && !detail)
+            {
+                if(drag){soilYaw+=d.x*.21f;soilPitch=Mathf.Clamp(soilPitch-d.y*.21f,15,88);}
+                if(m.middleButton.isPressed)
+                {
+                    soilFocus+=Quaternion.Euler(0,soilYaw,0)*new Vector3(-d.x,0,-d.y)*soilZoom*.08f;
+                    soilFocus.x=Mathf.Clamp(soilFocus.x,-30,30);
+                    soilFocus.z=Mathf.Clamp(soilFocus.z,-18,18);
+                }
+                if(wheel!=0)soilZoom=Mathf.Clamp(soilZoom*Mathf.Pow(.9f,Mathf.Sign(wheel)),.17f,1.65f);
             }
             else if(view==2 && detail)
             {

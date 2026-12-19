@@ -72,9 +72,8 @@ public sealed partial class FarmTour
             if(ActionButton(new Rect(49,620,309,58),"I",outlet>=0?"停泵":"单田灌溉"))ToggleWater(true);
             return;
         }
-        int id=SoilMap(w,h,blockedPlot);
-        if(selected!=id)Select(id);
-        if(WaterSaltPanel(w,h,salts[selected]))ShowDetail(true);
+        GlobalLabels(w,h);
+        if(showSalts&&WaterSaltPanel(w,h,salts[selected]))ShowDetail(true);
         float x=w/2-880,y=h-144;
         Card(new Rect(x,y,1760,108));
         Type(x+24,y+10,443,41,$"{climates[climate]}   ·   余水 {tank:0.00} m³",24,ink);

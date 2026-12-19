@@ -101,14 +101,14 @@ public sealed partial class FarmTour
         bool inCab=view==1&&Driving;
         var action=new Rect(w-319,27,286,81);
         Card(action,true);
-        Keycap(action.x+37,70,inCab?"G":view==2?(detail?"R":"Tab"):"F");
+        Keycap(action.x+37,70,inCab?"G":view==2?"R":"F");
         Icon(action.x+92,53,34,inCab?Symbol.Wheel:view==2?Symbol.Reset:Symbol.Drone,Paint("583911"));
-        string title=inCab?(combine.Cutting?"收起割台":"放下割台"):view==2?(detail?"剖面复位":"切换田块"):FlightAction;
+        string title=inCab?(combine.Cutting?"收起割台":"放下割台"):view==2?(detail?"剖面复位":"全景复位"):FlightAction;
         Type(action.x+141,29,139,75,title,28,Paint("583911"));
         if(Tap(action))
         {
             if(inCab)combine.ToggleHeader();
-            else if(view==2&&!detail)Select((selected+1)%6);
+            else if(view==2&&!detail)ResetUnderground();
             else if(view==2){sectionAngle=0;sectionHeight=12;sectionDistance=9;}
             else ToggleFlight();
         }

@@ -6,115 +6,36 @@ public sealed partial class FarmTour
 {
     static string SoilPercent(float value) => SoilTint.HasWaterReading(value) ? value.ToString("0.#")+"%" : "待测";
 
-    static void RootFan(float x,float y)
+    void GlobalLabels(float w,float h)
     {
-        if(Event.current.type!=EventType.Repaint)return;
-        var saved=GUI.matrix;
-        var local=saved*Matrix4x4.Translate(new Vector3(x,y,0));
-        var root=new Color(1,.86f,.57f,.85f);
-        Box(new Rect(x-1.5f,y,3,29),root,2);
-        for(int side=-1;side<=1;side+=2)
+        float scale=GUI.matrix.m00;
+        for(int i=0;i<fields.Length;i++)
         {
-            GUI.matrix=local*Matrix4x4.Rotate(Quaternion.Euler(0,0,42*side));
-            Box(new Rect(-1.5f,0,3,33),root,2);
-            GUI.matrix=local*Matrix4x4.Rotate(Quaternion.Euler(0,0,21*side));
-            Box(new Rect(-1,0,2,24),root,1);
+            var p=lens.WorldToScreenPoint(FieldCentre(i)+Vector3.up*.23f);
+            var r=new Rect(p.x/scale-99,h-p.y/scale-30,198,60);
+            if(p.z<=0||r.y<140||r.yMax>h-162||r.x<10||r.xMax>w-10)continue;
+            if(showSalts&&r.xMax>w-606&&r.yMax>h/2-390&&r.y<h/2+390)continue;
+            bool active=i==selected;
+            Box(Offset(r,5),outline,16);Box(r,active?honey:paper,16);
+            Box(In(r,4),active||Hot(r)?pressed:ink,13);
+            Type(r.x+16,r.y,65,60,labels[i],24,white);
+            Icon(r.x+79,r.y+18,24,i==blockedPlot?Symbol.Alert:Symbol.Drop,i==blockedPlot?honey:Paint("94E9F4"));
+            Type(r.x+102,r.y,81,60,SoilPercent(readings[i]),24,white,TextAnchor.MiddleRight);
+            if(Tap(r))Select(i);
         }
-        GUI.matrix=saved;
-    }
-
-    void SoilBed(Rect r,int id)
-    {
-        float value=readings[id];
-        Color soil=SoilTint.At(value);
-        Color shade=Color.Lerp(soil,Paint("241917"),.42f);
-        Color text=value>20 && SoilTint.HasWaterReading(value)?paper:Paint("261609");
-        bool chosen=id==selected;
-        if(chosen||Hot(r))
-        {
-            Box(In(r,-7),chosen?pressed:muted,20);
-            Box(In(r,-4),chosen?honey:paper,17);
-        }
-        Box(r,shade,14);
-        var top=r;top.height-=37;
-        Box(top,soil,14);
-        // Furrows on the surface and a continuous cut edge beneath them.
-        for(int row=0;row<6;row++)
-        {
-            float y=r.y+8+row*22;
-            Box(new Rect(r.x+7,y,r.width-14,8),new Color(.15f,.06f,.01f,.07f),4);
-            Box(new Rect(r.x+7,y+8,r.width-14,3),new Color(1,.94f,.75f,.11f),2);
-        }
-        Box(new Rect(r.x,r.yMax-41,r.width,18),Color.Lerp(soil,shade,.52f));
-        for(int j=0;j<4;j++)RootFan(r.x+43+j*82,r.yMax-40);
-        var label=new Rect(r.x+20,r.y+29,98,47);
-        Box(label,chosen?pressed:paper,13);
-        Center(label,labels[id],27,chosen?white:ink);
-        Icon(r.x+27,r.y+88,30,Symbol.Drop,text);
-        Type(r.x+65,r.y+81,125,43,"含水率",22,text);
-        Type(r.x+135,r.y+23,r.width-155,102,SoilPercent(value),49,text,TextAnchor.MiddleRight);
-    }
-
-    // Draw the six plots in the terminal's order. A blocked branch is an input, not a moisture inference.
-    int SoilMap(float w,float h,int blockedPlot)
-    {
-        float x=w/2-848,y=h/2-370;
-        Card(new Rect(x-32,y,1760,740));
-        Icon(x,y+27,43,Symbol.Layers,pressed);
-        Type(x+57,y+12,241,72,"地下全局图",34,ink);
-        Type(x+340,y+14,768,68,"北侧在上   ·   点击田块查看根区水盐",23,muted,TextAnchor.MiddleRight);
-        Box(new Rect(x+1143,y+26,2,681),pale);
-        Box(new Rect(x,y+94,1112,538),Paint("DDE4CC"),21);
-        float trunk=y+363;
-        int request=selected;
-        for(int i=0;i<6;i++)
-        {
-            int id=screenPlots[i];
-            float cx=x+204+i%3*352;
-            var r=new Rect(cx-166,y+(i<3?113:429),332,184);
-            SoilBed(r,id);
-            if(Tap(r))request=id;
-
-            bool blocked=id==blockedPlot;
-            float branch=i<3?trunk-70:trunk;
-            Box(new Rect(cx-9,branch,18,70),ink,5);
-            Box(new Rect(cx-6,branch,12,70),blocked?orange:azure,4);
-            float cy=trunk+(i<3?-36:36);
-            Box(new Rect(cx-16,cy-16,32,32),blocked?russet:ink,16);
-            Box(new Rect(cx-11,cy-11,22,22),blocked?honey:paper,11);
-            Box(new Rect(cx-(blocked?8:2),cy-(blocked?2:8),blocked?16:4,blocked?4:16),blocked?russet:pressed,2);
-            if(blocked)
-            {
-                var warn=new Rect(cx+24,cy-18,136,36);
-                Box(warn,warning,10);
-                Icon(warn.x+9,cy-12,24,Symbol.Alert,russet);
-                Type(warn.x+40,warn.y,95,36,"支管堵塞",21,russet);
-            }
-        }
-        Box(new Rect(x+90,trunk-12,835,24),ink,10);
-        Box(new Rect(x+90,trunk-9,832,18),azure,8);
-        Box(new Rect(x+97,trunk-6,818,5),Paint("87E2EB"),3);
-        for(int c=0;c<3;c++)
-        {
-            float cx=x+204+c*352;
-            Box(new Rect(cx-18,trunk-16,36,32),ink,7);
-            Box(new Rect(cx-14,trunk-12,28,24),paper,5);
-            Box(new Rect(cx-8,trunk-8,16,16),azure,8);
-        }
-        var inlet=new Rect(x+18,trunk-23,135,46);
-        Box(inlet,ink,13);Center(inlet,"配水主管",22,paper);
-        Type(x,y+642,182,67,"土色与含水率",24,ink);
-        Type(x+192,y+642,138,67,"干  10%",22,muted);
-        for(int i=0;i<44;i++)
-            Box(new Rect(x+284+i*10,y+665,11,22),SoilTint.At(10+22*i/43f));
-        Type(x+741,y+642,144,67,"32%  湿",22,muted);
-        Type(x+853,y+642,257,67,"水盐数据均为模拟",22,muted,TextAnchor.MiddleRight);
-        return request;
+        float left=w/2-545;
+        Card(new Rect(left,148,1090,79));
+        Type(left+20,154,502,59,"拖动旋转   中键平移   滚轮缩放   Tab 换田",22,ink);
+        for(int i=0;i<25;i++)Box(new Rect(left+589+i*6,176,7,17),SoilTint.At(10+22*i/24f));
+        Type(left+551,154,40,59,"干",21,muted);
+        Type(left+752,154,40,59,"湿",21,muted);
+        if(ActionButton(new Rect(left+795,157,281,58),"M",showSalts?"收起水盐":labels[selected]+" 水盐",true))showSalts=!showSalts;
     }
 
     bool WaterSaltPanel(float w,float h,SaltSample sample)
     {
-        float x=w/2+328,y=h/2-370;
+        float x=w-577,y=h/2-338;
+        Card(new Rect(x-25,y,570,739));
         float value=readings[selected];
         bool known=SoilTint.HasWaterReading(value);
         Icon(x,y+27,43,Symbol.Probe,pressed);
