@@ -25,6 +25,16 @@ namespace Jingchu.Irrigation
             return 3600 * (volumeM3 / flowM3PerHour);
         }
 
+        // Rain or wind can suspend sprinkling while the field weather clock keeps advancing.
+        public static (double volumeM3, double seconds) Measure(double outletRemainingM3,
+            double tankM3, double flowM3PerHour, double remainingSeconds, double elapsedSeconds,
+            FieldWeather weather)
+        {
+            CheckNonNegative(elapsedSeconds, nameof(elapsedSeconds));
+            return Measure(outletRemainingM3, tankM3, flowM3PerHour, remainingSeconds,
+                weather.HoldSprinklers ? 0 : elapsedSeconds);
+        }
+
         // Return only the actual volume for this outlet, and time consumed before a limit was hit.
         public static (double volumeM3, double seconds) Measure(double outletRemainingM3,
             double tankM3, double flowM3PerHour, double remainingSeconds, double elapsedSeconds)

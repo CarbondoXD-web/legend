@@ -104,9 +104,98 @@ internal static class IrrigationChecks
         Equal(0, PumpMath.Measure(6, 20, 0, 300, 1800).volumeM3);
     }
 
+    private static void CheckWeather()
+    {
+        var soil = new RootZone();
+        var dry = FieldWeather.FromPreset(WeatherPreset.ExtremeDrought);
+        var rain = FieldWeather.FromPreset(WeatherPreset.LightRain);
+        var storm = FieldWeather.FromPreset(WeatherPreset.Storm);
+        var wind = new FieldWeather(25, 0.3, 9, 0, 5);
+        Equal(14, FieldWeather.Blend(dry, storm, 0.5).RainMmPerHour);
+        Equal(0, FieldWeather.Blend(dry, storm, 0).RainMmPerHour);
+        Equal(28, FieldWeather.Blend(dry, storm, 1).RainMmPerHour);
+        Equal(22.5, soil.Advance(22.5, storm, 0).moisturePercent);
+        Equal(12, soil.Advance(12, dry, 86400).moisturePercent);
+        Equal(21.48, soil.Advance(22.5, dry, 86400).moisturePercent);
+        Equal(15 * 24 / 10.2, soil.HoursUntilTrigger(22.5, dry).Value);
+        Equal(0, soil.HoursUntilTrigger(19.4, dry).Value);
+        if (soil.HoursUntilTrigger(22.5, rain).HasValue)
+            throw new Exception("A wetting plot should not have a drying deadline.");
+
+        double afterDrought = soil.Advance(22.5, dry, 72 * 3600).moisturePercent;
+        double daily = 22.5;
+        for (int day = 0; day < 3; day++)
+            daily = soil.Advance(daily, dry, 86400).moisturePercent;
+        Equal(daily, afterDrought);
+        if (soil.Condition(22.5) != CropCondition.Adequate ||
+            soil.Condition(20.2) != CropCondition.WaterDeficit ||
+            soil.Condition(afterDrought) != CropCondition.Drought)
+            throw new Exception("Unexpected maize condition.");
+
+        var wet = soil.Advance(31.9, storm, 3600);
+        Equal(28, wet.rainMm);
+        Equal(16, wet.runoffMm);
+        Equal(0.05, wet.evapMm);
+        Equal(10.95, wet.drainageMm);
+        Equal(32, wet.moisturePercent);
+        var random = new Random(170);
+        foreach (WeatherPreset preset in Enum.GetValues(typeof(WeatherPreset)))
+        {
+            var weather = FieldWeather.FromPreset(preset);
+            for (int i = 0; i < 200; i++)
+            {
+                double initial = 12 + 20 * random.NextDouble();
+                double volume = weather.HoldSprinklers ? 0 : 20 * random.NextDouble();
+                double duration = 72 * 3600 * random.NextDouble();
+                var step = soil.Advance(initial, weather, duration, volume);
+                if (step.moisturePercent < 12 || step.moisturePercent > 32)
+                    throw new Exception($"Moisture outside root-zone bounds: {preset}, {i}.");
+                Equal(initial * 10 + step.rainMm + volume * soil.MmPerM3,
+                    step.moisturePercent * 10 + step.evapMm + step.runoffMm + step.drainageMm);
+            }
+        }
+
+        var observation = new FieldObservation(22, DateTimeOffset.UtcNow);
+        if (observation.TryRecordScan(true, storm) || observation.Hotspot.HasValue ||
+            !observation.TryRecordScan(true, dry) || observation.TryRecordScan(false, wind) ||
+            !observation.NeedsReview)
+            throw new Exception("Weather hold changed the survey evidence.");
+
+        Equal(0, PumpMath.Measure(12, 24, 24, 3600, 900, storm).seconds);
+        Equal(0, PumpMath.Measure(12, 24, 24, 3600, 900, wind).volumeM3);
+        Equal(6, PumpMath.Measure(12, 24, 24, 3600, 900, dry).volumeM3);
+        var watered = soil.Advance(19.4, dry, 900, 6);
+        Equal(6, watered.irrigationMm);
+        var afterRain = soil.Advance(watered.moisturePercent, storm, 3600);
+        Equal(0, soil.RemainingM3(afterRain.moisturePercent));
+    }
+
+    private static void CheckBudgets()
+    {
+        double[] needs = { 8, 12, 16, 0 };
+        foreach (AllocationStrategy policy in Enum.GetValues(typeof(AllocationStrategy)))
+        {
+            for (int units = 0; units <= 160; units++)
+            {
+                double budget = units / 4.0;
+                var plan = WaterAllocation.Allocate(needs, budget, policy);
+                double total = 0;
+                for (int i = 0; i < plan.Length; i++)
+                {
+                    if (plan[i] < 0 || plan[i] > needs[i])
+                        throw new Exception($"Invalid share for plot {i}, {policy}, {budget} m3.");
+                    total += plan[i];
+                }
+                Equal(Math.Min(budget, 36), total);
+            }
+        }
+    }
+
     public static void Main()
     {
         CheckSurvey();
+        CheckWeather();
+        CheckBudgets();
         var soil = new RootZone();
         Equal(21, soil.TriggerPercent);
         Equal(1, soil.MmPerM3);
@@ -126,6 +215,10 @@ internal static class IrrigationChecks
             8, 0, 4, 8, 0);
         CheckPlan(reviewed, 0, AllocationStrategy.Balanced, 16, 0, 0, 0, 0);
         CheckPlan(new[] { 2.0, 2.0 }, 1.5, AllocationStrategy.Balanced, 1.5, 1, 0.5);
+        CheckPlan(new[] { 2.0, 2.0 }, 1.5, AllocationStrategy.PrecisionBalanced, 1.25, 0.75, 0.75);
+        CheckPlan(reviewed, 24, AllocationStrategy.PrecisionBalanced, 4, 4, 8, 12, 0);
+        CheckPlan(reviewed, 40, AllocationStrategy.PrecisionBalanced, 0, 8, 12, 16, 0);
+        CheckPlan(reviewed, 0, AllocationStrategy.PrecisionBalanced, 16, 0, 0, 0, 0);
         Equal(1800, PumpMath.DurationSeconds(12, 24));
         Equal(1200, PumpMath.DurationSeconds(8, 24));
         Equal(600, PumpMath.DurationSeconds(4, 24));

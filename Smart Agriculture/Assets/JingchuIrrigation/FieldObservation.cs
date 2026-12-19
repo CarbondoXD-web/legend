@@ -27,6 +27,16 @@ namespace Jingchu.Irrigation
             Hotspot = hotspot;
         }
 
+        // A cancelled flight provides no evidence. Preserve any earlier observation.
+        public bool TryRecordScan(bool hotspot, FieldWeather weather)
+        {
+            if (weather.HoldSurvey)
+                return false;
+
+            RecordScan(hotspot);
+            return true;
+        }
+
         public void Retest(DateTimeOffset sampledAt, params double[] samplesPercent)
         {
             if (samplesPercent == null || samplesPercent.Length == 0)

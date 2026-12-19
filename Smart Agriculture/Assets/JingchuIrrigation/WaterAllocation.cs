@@ -7,7 +7,8 @@ namespace Jingchu.Irrigation
     {
         FixedOrder,
         DriestFirst,
-        Balanced
+        Balanced,
+        PrecisionBalanced
     }
 
     public static class WaterAllocation
@@ -23,8 +24,7 @@ namespace Jingchu.Irrigation
                 throw new ArgumentNullException(nameof(demandM3));
             if (!(budgetM3 >= 0 && budgetM3 < double.PositiveInfinity))
                 throw new ArgumentOutOfRangeException(nameof(budgetM3));
-            if (strategy != AllocationStrategy.FixedOrder && strategy != AllocationStrategy.DriestFirst
-                && strategy != AllocationStrategy.Balanced)
+            if (strategy < AllocationStrategy.FixedOrder || strategy > AllocationStrategy.PrecisionBalanced)
                 throw new ArgumentOutOfRangeException(nameof(strategy));
 
             var remaining = new double[demandM3.Count];
@@ -34,8 +34,27 @@ namespace Jingchu.Irrigation
                 if (!(demandM3[i] >= 0 && demandM3[i] < double.PositiveInfinity))
                     throw new ArgumentOutOfRangeException(nameof(demandM3));
 
-                // Remove conversion noise before comparing nominally equal deficits.
-                remaining[i] = Math.Round(demandM3[i], 9);
+                // Suppress conversion noise in the original three planning modes.
+                remaining[i] = strategy == AllocationStrategy.PrecisionBalanced
+                    ? demandM3[i] : Math.Round(demandM3[i], 9);
+            }
+
+            if (strategy == AllocationStrategy.PrecisionBalanced)
+            {
+                double level = ResidualLevel(remaining, budgetM3);
+                int last = demandM3.Count - 1;
+                while (last >= 0 && demandM3[last] <= level)
+                    last--;
+
+                double used = 0;
+                for (int i = 0; i <= last; i++)
+                {
+                    // Let the final active plot absorb division roundoff, capped at its demand.
+                    double share = i == last ? demandM3[i] : Math.Max(0, demandM3[i] - level);
+                    allocated[i] = Math.Min(share, Math.Max(0, budgetM3 - used));
+                    used += allocated[i];
+                }
+                return allocated;
             }
 
             // Only the planning step is quantized. Each outlet gets one combined volume.
@@ -55,6 +74,22 @@ namespace Jingchu.Irrigation
             }
 
             return allocated;
+        }
+
+        // Lower the largest deficits together until the next plot joins them or the budget runs out.
+        private static double ResidualLevel(double[] sorted, double budget)
+        {
+            Array.Sort(sorted);
+            for (int i = sorted.Length - 1; i >= 0; i--)
+            {
+                int count = sorted.Length - i;
+                double next = i == 0 ? 0 : sorted[i - 1];
+                double cost = (sorted[i] - next) * count;
+                if (budget < cost)
+                    return sorted[i] - budget / count;
+                budget -= cost;
+            }
+            return 0;
         }
 
         private static int NextPlot(double[] remaining, AllocationStrategy strategy)
