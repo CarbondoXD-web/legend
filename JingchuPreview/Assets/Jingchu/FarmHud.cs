@@ -44,14 +44,14 @@ public sealed partial class FarmTour
     void Center(Rect r,string text,int size,Color c) => Type(r.x,r.y,r.width,r.height,text,size,c,TextAnchor.MiddleCenter);
     static void Card(Rect r,bool gold=false,float radius=24)
     {
-        for(int j=1;j<=12;j++)
-            Box(Offset(In(r,-j*1.3f),14+j*.35f),new Color(.025f,.15f,.09f,.026f-j*.0016f),radius+j*1.3f);
+        for(int j=1;j<=10;j++)
+            Box(Offset(In(r,-j*1.2f),10+j*.32f),new Color(.025f,.15f,.09f,.022f-j*.0015f),radius+j*1.2f);
         Color rim=gold?ochre:outline;
-        Box(Offset(r,10),rim,radius);
+        Box(Offset(r,7),rim,radius);
         Box(r,rim,radius);
-        Box(In(r,3),gold?Paint("E7A039"):pale,radius-3);
-        var face=In(r,3);face.height-=5;
-        Box(face,gold?honey:paper,radius-3);
+        Box(In(r,2.5f),gold?Paint("E7A039"):pale,radius-2.5f);
+        var face=In(r,2.5f);face.height-=4;
+        Box(face,gold?honey:paper,radius-2.5f);
     }
     static void Tile(Rect r,bool active,bool hover=false)
     {
@@ -86,7 +86,7 @@ public sealed partial class FarmTour
         Icon(53,43,64,Symbol.Logo,white);
         Type(135,38,172,47,"水润荆楚",36,ink);
         Type(136,81,166,30,"灌 溉 示 范 区",20,muted);
-        float x=w/2-409;
+        float x=w/2-402;
         Card(new Rect(x,26,804,90));
         for(int i=0;i<3;i++)
         {
@@ -133,7 +133,7 @@ public sealed partial class FarmTour
     }
     void Reading(float y)
     {
-        Card(new Rect(17,y,627,111));
+        Card(new Rect(26,y,627,111));
         Icon(41,y+37,39,Symbol.Drop,azure);
         Type(87,y+4,85,101,labels[selected],35,ink);
         Box(new Rect(171,y+27,3,59),Paint("CFD8C3"));
@@ -149,7 +149,7 @@ public sealed partial class FarmTour
     }
     void GroundPrompt(float w,float y)
     {
-        float x=w-644;
+        float x=w-660;
         Card(new Rect(x,y,634,111));
         bool room=AtTerminal(),machine=combine.CanBoard(walker.transform.position);
         int near=NearestProbe();
@@ -170,7 +170,7 @@ public sealed partial class FarmTour
     }
     void ViewPrompt(float w,float y)
     {
-        float x=w-644;
+        float x=w-660;
         Card(new Rect(x,y,634,111));
         Icon(x+26,y+35,40,view==0?Symbol.Eye:Symbol.Layers,ink);
         Type(x+85,y+16,343,40,view==0?"拖动旋转 · 中键平移":"右键旋转 · 滚轮缩放",24,ink);
@@ -183,7 +183,7 @@ public sealed partial class FarmTour
     }
     void Instruments(float w,float y)
     {
-        Card(new Rect(17,y,645,111));
+        Card(new Rect(26,y,645,111));
         Icon(41,y+32,45,Symbol.Wheel,ink);
         Type(99,y+9,172,46,"联合收割机",26,ink);
         Type(99,y+53,204,40,(combine.Speed*3.6f).ToString("0.0")+" km/h",25,muted);
@@ -191,7 +191,7 @@ public sealed partial class FarmTour
         string mode=combine.Blocked?"行驶受阻":combine.Cutting?"收割模式":"转场模式";
         Type(318,y+11,302,43,mode,25,combine.Blocked?russet:pressed);
         Type(318,y+53,336,41,"模拟已收   "+(combine.CutCells*.375f).ToString("0.0")+" m²",22,ink);
-        float x=w-825;
+        float x=w-837;
         Card(new Rect(x,y,811,111));
         Type(x+29,y+13,353,43,"W/S 前进倒车    A/D 转向",23,ink);
         Type(x+29,y+56,353,37,"空格刹车    右键环视",21,muted);
@@ -264,7 +264,8 @@ public sealed partial class FarmTour
         if(!symbols||!terminal||!combine)return;
         if(normal==null)normal=new GUIStyle(GUI.skin.label){font=font,padding=new RectOffset(),wordWrap=false,clipping=TextClipping.Clip};
         float s=Mathf.Min(Screen.width/1920f,Screen.height/1080f);
-        if(Operating)s*=1.414f;
+        // 终端与场景中的显示器对齐。常驻控件缩小，小屏保留文字可读性。
+        s*=Operating?1.414f:Mathf.Lerp(.94f,.85f,Mathf.InverseLerp(.67f,1f,s));
         if(s<=0)return;
         float w=Screen.width/s,h=Screen.height/s;
         GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));
@@ -296,12 +297,12 @@ public sealed partial class FarmTour
                 if((lens.transform.position-point).sqrMagnitude<625&&!Physics.Linecast(lens.transform.position,point,1))
                     Marker(point,id,true);
             }
-            if(view==1 && Driving)Instruments(w,h-131);
+            if(view==1 && Driving)Instruments(w,h-145);
             else
             {
-                Reading(h-131);
-                if(view==1)GroundPrompt(w,h-131);
-                else ViewPrompt(w,h-131);
+                Reading(h-145);
+                if(view==1)GroundPrompt(w,h-145);
+                else ViewPrompt(w,h-145);
             }
         }
         GUI.matrix=Matrix4x4.identity;
