@@ -9,3 +9,5 @@ https://polyhaven.com/a/container_side
 https://polyhaven.com/a/sparse_grass
 https://polyhaven.com/a/grass_ground
 https://polyhaven.com/a/aerial_rocks_01
+04 为根区示意。编号 AI 补充的设备、土层及根系均为静态示意，不代表实测。
+05 为检修工具，06 为本地 SimplePoly 农场备选，07 保留原始玉米地 GLB 与爱给网的农场、喷头、无人机及基座三个原始包。压缩包内 STEP 未转换，未验证。爱给网素材授权待核，不构成再分发许可。备选模型可能需要手动匹配颜色贴图。
