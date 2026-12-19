@@ -102,12 +102,17 @@ public sealed partial class FarmTour
         string advice = NeedsSample(selected) ? "待地面复核 · 到探头旁按 E" : "航拍仅标记外观，测土以复测为准";
         if (selected == 5 && Reviewed(5) && observations[5].RetestPercent >= 30)
             advice = "水分达标 · 黄叶留样，不自动点喷";
+        bool treating = spotMission && flying;
         if (selected == TreatmentPlot)
             advice = sprayedSeconds >= SpraySeconds ? "已完成本轮点喷，重复作业已锁定" :
+                treating ? "执行点喷任务 · 中断后可续喷" :
                 CanTreat ? "预设植保点已复核 · 可模拟点喷" : "预设植保点 · 航拍斑点后到场复核";
         Type(x+19,612,388,42,advice,20,NeedsSample(selected) ? russet : muted);
         if (DroneButton(new Rect(x+17,657,187,52),"导航至测点",true)) GuideToSample();
-        if (DroneButton(new Rect(x+213,657,186,52),sprayedSeconds>0 && CanTreat ? "继续点喷" : "模拟点喷",
+        string sprayLabel = selected != TreatmentPlot ? "模拟点喷" :
+            treating ? "作业中" : sprayedSeconds >= SpraySeconds ? "已点喷" :
+            sprayedSeconds > 0 ? "继续点喷" : "模拟点喷";
+        if (DroneButton(new Rect(x+213,657,186,52),sprayLabel,
             true, selected == TreatmentPlot && CanTreat && flight==Flight.Docked && !Weather.HoldSurvey))
             StartTreatment();
 
@@ -150,17 +155,18 @@ public sealed partial class FarmTour
         int first = returning ? count : flying ? leg : 0;
         for (int i = first; i <= count; ++i)
         {
-            Vector3 end = i == count ? home : fields[points.Count == 0 ? SurveyPlot(i) : points[i]].position;
-            if (spotMission && flying && i == leg) end = AirPoint(flightPlot);
-            start.y = end.y = 1.65f;
+            Vector3 end = i == count ? home :
+                fields[points.Count == 0 ? SurveyPlot(i) : points[i]].position + Vector3.up * .8f;
+            if (spotMission && flying && i == leg) end = AirPoint(flightPlot) - Vector3.up * 4;
             if (lens.WorldToScreenPoint(start).z > 0 && lens.WorldToScreenPoint(end).z > 0)
             {
                 Vector2 a = Project(start), b = Project(end);
                 Vector2 span = b - a;
                 var matrix = GUI.matrix;
-                GUIUtility.RotateAroundPivot(Mathf.Atan2(span.y,span.x)*Mathf.Rad2Deg,a);
-                Box(new Rect(a.x,a.y-3,span.magnitude,6),outline);
-                Box(new Rect(a.x,a.y-1.5f,span.magnitude,3),i==count ? paper : honey);
+                var turn = Quaternion.Euler(0,0,Mathf.Atan2(span.y,span.x)*Mathf.Rad2Deg);
+                GUI.matrix = matrix * Matrix4x4.TRS(a,turn,Vector3.one);
+                Box(new Rect(0,-3,span.magnitude,6),outline);
+                Box(new Rect(0,-1.5f,span.magnitude,3),i==count ? paper : honey);
                 GUI.matrix = matrix;
             }
             start = end;

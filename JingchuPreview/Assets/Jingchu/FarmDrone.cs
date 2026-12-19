@@ -161,10 +161,9 @@ public sealed partial class FarmTour
 
     Vector3 AirPoint(int id)
     {
-        var p = fields[id].position;
+        // Use the planted patch itself. The gap between patches is a service path.
+        var p = spotMission && flying && id == TreatmentPlot ? crops[id].position : fields[id].position;
         p.y = CruiseHeight;
-        if (spotMission && flying && id == TreatmentPlot)
-            p += new Vector3(2.5f, 0, -1.5f);
         return p;
     }
 
