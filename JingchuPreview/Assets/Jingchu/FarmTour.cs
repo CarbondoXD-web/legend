@@ -65,6 +65,7 @@ public sealed partial class FarmTour : MonoBehaviour
         }
         parkedRotation = drone.rotation;
         InitPreview();
+        CreateBoard();
         CreateHands();
         SwitchView(0);
     }
