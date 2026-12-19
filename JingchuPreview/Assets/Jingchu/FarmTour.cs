@@ -51,16 +51,22 @@ public sealed partial class FarmTour : MonoBehaviour
             var output=AnimationPlayableOutput.Create(graph,"工作动作",animator);
             output.SetSourcePlayable(mixer);
             graph.Connect(AnimationClipPlayable.Create(graph,idle),0,mixer,0);
-            graph.Connect(AnimationClipPlayable.Create(graph,walk),0,mixer,1);
-            graph.Connect(AnimationClipPlayable.Create(graph,run),0,mixer,2);
+            walkPose=AnimationClipPlayable.Create(graph,walk);
+            runPose=AnimationClipPlayable.Create(graph,run);
+            walkPose.SetSpeed(0);
+            runPose.SetSpeed(0);
+            graph.Connect(walkPose,0,mixer,1);
+            graph.Connect(runPose,0,mixer,2);
             graph.Connect(AnimationClipPlayable.Create(graph,seated),0,mixer,3);
             mixer.SetInputWeight(0,1);
             graph.Play();
         }
+        CreateHands();
         SwitchView(0);
     }
     void OnDestroy()
     {
+        if(hands)Destroy(hands.gameObject);
         if(graph.IsValid()) graph.Destroy();
         if(font) Destroy(font);
     }
@@ -88,6 +94,7 @@ public sealed partial class FarmTour : MonoBehaviour
     {
         var skin=worker.GetComponentInChildren<SkinnedMeshRenderer>();
         skin.sharedMaterial=skin.sharedMaterial==male?female:male;
+        foreach(var arm in arms)arm.sharedMaterial=skin.sharedMaterial;
     }
     public bool Driving {get;private set;}
     public bool Operating {get;private set;}
@@ -149,6 +156,14 @@ public sealed partial class FarmTour : MonoBehaviour
         ShowWorker();
         combine.ShowBay(!cabFirst);
     }
+    public void TogglePerson()
+    {
+        firstPerson=!firstPerson;
+        elevation=Mathf.Clamp(elevation,-9,58);
+        if(!firstPerson)worker.rotation=Quaternion.Euler(0,walkAngle,0);
+        ShowWorker();
+        Pose();
+    }
     void ResetAir()
     {
         yaw=-6;pitch=43;distance=78;focus=new Vector3(0,1,2);
@@ -170,6 +185,8 @@ public sealed partial class FarmTour : MonoBehaviour
 
     void ShowWorker()
     {
+        hands.gameObject.SetActive(view==1 && firstPerson && !Operating && !Driving);
+        CaptureMouse(FreeLook);
         foreach(var r in worker.GetComponentsInChildren<Renderer>())
             r.forceRenderingOff=view==1 && (Operating || (Driving?cabFirst:firstPerson));
     }
@@ -180,6 +197,8 @@ public sealed partial class FarmTour : MonoBehaviour
         view=index;
         surface.SetActive(index!=2);
         profile.SetActive(index==2);
+        velocity=Vector3.zero;
+        gait=running=0;
         ShowWorker();
         if(combine)combine.ShowBay(Driving && view==1 && !cabFirst);
         if(index==2) UpdateProfile();
@@ -251,8 +270,7 @@ public sealed partial class FarmTour : MonoBehaviour
             if(kb.vKey.wasPressedThisFrame && view==1)
             {
                 if(Driving)ToggleCab();
-                else firstPerson=!firstPerson;
-                ShowWorker();
+                else TogglePerson();
             }
             if(kb.cKey.wasPressedThisFrame && view==1&&!Driving) ToggleSkin();
             if(kb.tKey.wasPressedThisFrame && view==0) compare=!compare;
@@ -267,7 +285,13 @@ public sealed partial class FarmTour : MonoBehaviour
         var m=Mouse.current;
         if(m!=null)
         {
-            Vector2 d=m.delta.ReadValue();
+            if(FreeLook && kb!=null && kb.escapeKey.wasPressedThisFrame)CaptureMouse(false);
+            if(FreeLook && !Looking && m.leftButton.wasPressedThisFrame && GUIUtility.hotControl==0)
+            {
+                float y=m.position.ReadValue().y/Screen.height;
+                if(y>.14f && y<.86f)CaptureMouse(true);
+            }
+            Vector2 d=Time.frameCount<=lockFrame+1?Vector2.zero:m.delta.ReadValue();
             float wheel=m.scroll.ReadValue().y;
             bool drag=m.rightButton.isPressed || (view==0 && m.leftButton.isPressed && GUIUtility.hotControl==0);
             if(view==0)
@@ -281,15 +305,16 @@ public sealed partial class FarmTour : MonoBehaviour
                 }
                 if(wheel!=0) distance=Mathf.Clamp(distance*Mathf.Pow(.9f,Mathf.Sign(wheel)),9,121);
             }
-            else if(view==1 && Driving && drag)
+            else if(Driving && view==1 && (cabFirst?Looking:drag))
             {
                 cabAngle+=d.x*.2f;
-                cabPitch=Mathf.Clamp(cabPitch-d.y*.18f,11,66);
+                if(cabFirst)cabAngle=Mathf.Clamp(cabAngle,-75,75);
+                cabPitch=Mathf.Clamp(cabPitch-d.y*.18f,cabFirst?-1:11,cabFirst?51:66);
             }
-            else if(view==1 && drag)
+            else if(view==1 && (firstPerson?Looking:drag))
             {
-                walkAngle+=d.x*.20f;
-                elevation=Mathf.Clamp(elevation-d.y*.18f,-9,58);
+                walkAngle+=d.x*(firstPerson?.135f:.2f);
+                elevation=Mathf.Clamp(elevation-d.y*(firstPerson?.12f:.18f),firstPerson?-72:-9,firstPerson?75:58);
             }
             else if(view==2)
             {
@@ -307,23 +332,7 @@ public sealed partial class FarmTour : MonoBehaviour
         {
             Vector3 dir=new Vector3((kb.dKey.isPressed?1:0)-(kb.aKey.isPressed?1:0),0,
                 (kb.wKey.isPressed?1:0)-(kb.sKey.isPressed?1:0)).normalized;
-            dir=Quaternion.Euler(0,walkAngle,0)*dir;
-            var before=walker.transform.position;
-            bool sprint=kb.leftShiftKey.isPressed;
-            walker.Move((dir*(sprint?4.2f:1.8f)+Vector3.down*3)*Time.deltaTime);
-            if(dir.sqrMagnitude>.01f)
-                worker.rotation=Quaternion.RotateTowards(worker.rotation,Quaternion.LookRotation(dir),Time.deltaTime*575);
-            var moved=walker.transform.position-before;
-            moved.y=0;
-            if(graph.IsValid())
-            {
-                float step=Time.deltaTime*8;
-                float motion=Mathf.MoveTowards(1-mixer.GetInputWeight(0),moved.magnitude>Time.deltaTime*.15f?1:0,step);
-                float speed=Mathf.MoveTowards(mixer.GetInputWeight(2),sprint?motion:0,step);
-                mixer.SetInputWeight(0,1-motion);
-                mixer.SetInputWeight(1,motion-speed);
-                mixer.SetInputWeight(2,speed);
-            }
+            Walk(dir,kb.leftShiftKey.isPressed,Time.deltaTime);
         }
         if(view!=2) Fly();
         else
@@ -359,6 +368,7 @@ public sealed partial class FarmTour : MonoBehaviour
 
     void LateUpdate()
     {
+        if(hands && hands.gameObject.activeSelf)SwingHands();
         if(!Driving || view==2)return;
         Grip(HumanBodyBones.LeftUpperArm,HumanBodyBones.LeftLowerArm,HumanBodyBones.LeftHand,-1);
         Grip(HumanBodyBones.RightUpperArm,HumanBodyBones.RightLowerArm,HumanBodyBones.RightHand,1);
