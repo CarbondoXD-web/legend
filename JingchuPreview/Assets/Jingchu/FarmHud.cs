@@ -166,10 +166,10 @@ public sealed partial class FarmTour
         }
         Icon(x+23,y+34,41,Symbol.Person,ink);
         Type(x+77,y+17,212,38,"WASD  行走",24,ink);
-        Type(x+77,y+55,210,36,"右键环视   Shift 跑步",19,muted);
+        Type(x+77,y+55,210,36,firstPerson?(Looking?"鼠标环视   Esc 释放":"点击画面恢复环视"):"右键环视   Shift 跑步",19,muted);
         if(ActionButton(new Rect(x+287,y+19,132,75),"C","换人",false))ToggleSkin();
         if(ActionButton(new Rect(x+428,y+19,190,75),"V",firstPerson?"第三人称":"第一人称"))
-        {firstPerson=!firstPerson;ShowWorker();}
+        TogglePerson();
     }
     void ViewPrompt(float w,float y)
     {
@@ -197,7 +197,7 @@ public sealed partial class FarmTour
         float x=w-837;
         Card(new Rect(x,y,811,111));
         Type(x+29,y+13,353,43,"W/S 前进倒车    A/D 转向",23,ink);
-        Type(x+29,y+56,353,37,"空格刹车    右键环视",21,muted);
+        Type(x+29,y+56,353,37,cabFirst?(Looking?"鼠标环视    Esc 释放":"点击画面恢复环视"):"空格刹车    右键环视",21,muted);
         if(ActionButton(new Rect(x+398,y+18,209,77),"V",cabFirst?"跟车视角":"驾驶室",false))ToggleCab();
         if(ActionButton(new Rect(x+620,y+18,173,77),"E","下车"))UseStation();
         string note=Time.time<hintUntil?hint:combine.NeedHeader?"按 G 放下割台后向前收割":"";
