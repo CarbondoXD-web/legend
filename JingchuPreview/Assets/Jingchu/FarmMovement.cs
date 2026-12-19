@@ -48,16 +48,23 @@ public sealed partial class FarmTour
     }
     void SwingHands()
     {
-        float wave=Mathf.Cos(phase*Mathf.PI*2);
+        float cycle=phase*Mathf.PI*2;
+        float wave=Mathf.Cos(cycle);
         for(int i=0;i<2;i++)
         {
             int side=i==0?-1:1;
             float swing=side*wave*gait;
-            float x=.254f-.018f*running-swing*.024f;
-            float y=-.356f+gait*.161f+running*.022f+swing*(.019f+.017f*running);
-            float z=.371f+swing*(.031f+.016f*running);
-            arms[i].transform.SetLocalPositionAndRotation(new Vector3(side*x,y,z),
-                Quaternion.Euler(-17-12*running-swing*6,-side*(21+running*10),-side*55));
+            Vector3 walkWrist=new Vector3(side*(.254f-swing*.024f),-.356f+gait*.161f+swing*.019f,.371f+swing*.031f);
+            Quaternion walkRotation=Quaternion.Euler(-17-swing*6,-side*21,-side*55);
+
+            // 跑动时肘部前后带动前臂，屈肘略滞后，让腕部沿弧线回摆。
+            float bend=side*Mathf.Sin(cycle)*gait;
+            Vector3 elbow=new Vector3(side*(.285f-.009f*swing),-.289f+.012f*swing,.228f+.040f*swing);
+            Quaternion runRotation=Quaternion.Euler(-28-9*swing-6*bend,-side*(23+4*swing),-side*(53+3*bend));
+            Vector3 runWrist=elbow+runRotation*(Vector3.forward*.185f);
+            float blend=Mathf.SmoothStep(0,1,running);
+            arms[i].transform.SetLocalPositionAndRotation(Vector3.Lerp(walkWrist,runWrist,blend),
+                Quaternion.Slerp(walkRotation,runRotation,blend));
         }
     }
 
