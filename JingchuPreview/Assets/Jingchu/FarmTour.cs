@@ -42,6 +42,7 @@ public sealed partial class FarmTour : MonoBehaviour
     GUIStyle normal;
     void Start()
     {
+        FarmFieldAccess.Apply(walker);
         font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei UI","Microsoft YaHei","HarmonyOS Sans SC","SimHei","Arial"},32);
         if(animator && walk && idle && run && seated)
         {
@@ -214,6 +215,7 @@ public sealed partial class FarmTour : MonoBehaviour
         underground.SetActive(index==2);
         if(index==2){showSalts=false;ResetUnderground();}
         velocity=Vector3.zero;
+        verticalVelocity=-3f;
         gait=running=0;
         ShowWorker();
         if(combine)combine.ShowBay(Driving && view==1 && !cabFirst);
@@ -371,7 +373,7 @@ public sealed partial class FarmTour : MonoBehaviour
         {
             Vector3 dir=new Vector3((kb.dKey.isPressed?1:0)-(kb.aKey.isPressed?1:0),0,
                 (kb.wKey.isPressed?1:0)-(kb.sKey.isPressed?1:0)).normalized;
-            Walk(dir,kb.leftShiftKey.isPressed,Time.deltaTime);
+            Walk(dir,kb.leftShiftKey.isPressed,Time.deltaTime,kb.spaceKey.wasPressedThisFrame);
         }
         Fly();
         if(view==2 && detail)

@@ -165,7 +165,7 @@ public sealed partial class FarmTour
             return;
         }
         Icon(x+23,y+34,41,Symbol.Person,ink);
-        Type(x+77,y+17,212,38,"WASD  行走",24,ink);
+        Type(x+77,y+17,212,38,"WASD  行走 · 空格跳",24,ink);
         Type(x+77,y+55,210,36,firstPerson?(Looking?"鼠标环视   Esc 释放":"点击画面恢复环视"):"右键环视   Shift 跑步",19,muted);
         if(ActionButton(new Rect(x+287,y+19,132,75),"C","换人",false))ToggleSkin();
         if(ActionButton(new Rect(x+428,y+19,190,75),"V",firstPerson?"第三人称":"第一人称"))

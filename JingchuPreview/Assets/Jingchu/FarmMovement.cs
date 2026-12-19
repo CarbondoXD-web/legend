@@ -6,6 +6,9 @@ public sealed partial class FarmTour
 {
     AnimationClipPlayable walkPose,runPose;
     Vector3 velocity;
+    float verticalVelocity=-3f;
+    const float JumpSpeed=5.2f;
+    const float JumpGravity=18f;
     float gait,running,phase;
     Transform hands;
     readonly MeshRenderer[] arms=new MeshRenderer[2];
@@ -61,7 +64,7 @@ public sealed partial class FarmTour
         }
     }
 
-    void Walk(Vector3 input,bool sprint,float dt)
+    void Walk(Vector3 input,bool sprint,float dt,bool jump)
     {
         if(dt<=0)return;
         Vector3 direction=Quaternion.Euler(0,walkAngle,0)*input;
@@ -73,8 +76,21 @@ public sealed partial class FarmTour
         }
         var target=direction*(sprint?3.55f:1.34f);
         velocity=Vector3.MoveTowards(velocity,target,dt*(Vector3.Dot(velocity,target)<=0?17:11));
+        // 着地时保持 -3 m/s 贴地；按空格起跳，空中按重力下落。
+        if(walker.isGrounded && verticalVelocity<=0)
+        {
+            verticalVelocity=-3f;
+            if(jump)verticalVelocity=JumpSpeed;
+        }
+        else
+        {
+            verticalVelocity-=JumpGravity*dt;
+            if(verticalVelocity<-40)verticalVelocity=-40;
+        }
         var before=walker.transform.position;
-        walker.Move((velocity+Vector3.down*3)*dt);
+        var flags=walker.Move((velocity+Vector3.up*verticalVelocity)*dt);
+        if((flags&CollisionFlags.Above)!=0 && verticalVelocity>0)verticalVelocity=0;
+        if((flags&CollisionFlags.Below)!=0 && verticalVelocity<0)verticalVelocity=-3f;
         var delta=walker.transform.position-before;
         delta.y=0;
         if(!graph.IsValid())return;
