@@ -78,7 +78,7 @@ public sealed partial class FarmTour
             worker.rotation=Quaternion.RotateTowards(worker.rotation,Quaternion.LookRotation(direction),dt*650);
             direction*=Mathf.Clamp01(Vector3.Dot(worker.forward,direction));
         }
-        var target=direction*(sprint?3.55f:1.34f);
+        var target=direction*(sprint?4.4f:1.34f);
         velocity=Vector3.MoveTowards(velocity,target,dt*(Vector3.Dot(velocity,target)<=0?17:11));
         var before=walker.transform.position;
         walker.Move((velocity+Vector3.down*3)*dt);
