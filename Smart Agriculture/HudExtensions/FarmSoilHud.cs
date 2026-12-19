@@ -9,19 +9,18 @@ public sealed partial class FarmTour
     static void RootFan(float x,float y)
     {
         if(Event.current.type!=EventType.Repaint)return;
-        var pivot=new Vector2(x,y);
         var saved=GUI.matrix;
+        var local=saved*Matrix4x4.Translate(new Vector3(x,y,0));
         var root=new Color(1,.86f,.57f,.85f);
         Box(new Rect(x-1.5f,y,3,29),root,2);
         for(int side=-1;side<=1;side+=2)
         {
-            GUIUtility.RotateAroundPivot(42*side,pivot);
-            Box(new Rect(x-1.5f,y,3,33),root,2);
-            GUI.matrix=saved;
-            GUIUtility.RotateAroundPivot(21*side,pivot);
-            Box(new Rect(x-1,y,2,24),root,1);
-            GUI.matrix=saved;
+            GUI.matrix=local*Matrix4x4.Rotate(Quaternion.Euler(0,0,42*side));
+            Box(new Rect(-1.5f,0,3,33),root,2);
+            GUI.matrix=local*Matrix4x4.Rotate(Quaternion.Euler(0,0,21*side));
+            Box(new Rect(-1,0,2,24),root,1);
         }
+        GUI.matrix=saved;
     }
 
     void SoilBed(Rect r,int id)
